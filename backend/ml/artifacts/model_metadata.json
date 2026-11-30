@@ -1,0 +1,37 @@
+{
+  "engine_version": "v4.2-ondevice",
+  "url_model": {
+    "algorithm": "RandomForestClassifier",
+    "features": [
+      "url_length",
+      "hostname_length",
+      "path_length",
+      "query_length",
+      "dot_count",
+      "hyphen_count",
+      "digit_count",
+      "digit_ratio",
+      "special_char_count",
+      "subdomain_count",
+      "has_ip_host",
+      "uses_https",
+      "has_at_symbol",
+      "has_punycode",
+      "is_shortener",
+      "suspicious_tld",
+      "keyword_hit_count",
+      "host_entropy",
+      "brand_lookalike_score",
+      "has_redirect_param"
+    ],
+    "samples": 160,
+    "eval_accuracy": 1.0,
+    "eval_f1": 1.0
+  },
+  "message_model": {
+    "algorithm": "TfidfVectorizer + LogisticRegression",
+    "samples": 96,
+    "eval_accuracy": 1.0,
+    "eval_f1": 1.0
+  }
+}
