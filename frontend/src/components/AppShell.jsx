@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
+import ThemeToggle from './ThemeToggle';
 
 const NAV_ITEMS = [
   { to: '/dashboard', label: 'Overview', icon: 'dashboard' },
@@ -10,11 +11,17 @@ const NAV_ITEMS = [
   { to: '/settings', label: 'Settings', icon: 'settings' },
 ];
 
-export default function AppShell({ offlineMode, onToggleOffline, children }) {
+export default function AppShell({
+  offlineMode,
+  onToggleOffline,
+  theme,
+  onToggleTheme,
+  children,
+}) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col lg:flex-row">
+    <div className="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased min-h-screen flex flex-col lg:flex-row transition-colors duration-state-change">
       {/* Mobile Top Header */}
       <header className="lg:hidden bg-navy text-on-navy border-b border-navy-border px-gutter-md h-16 flex items-center justify-between sticky top-0 z-30">
         <Link to="/" className="flex items-center gap-gutter-sm">
@@ -23,14 +30,17 @@ export default function AppShell({ offlineMode, onToggleOffline, children }) {
           </span>
           <span className="font-title text-title-md text-on-navy">CyberShield AI</span>
         </Link>
-        <button
-          type="button"
-          onClick={() => setMobileOpen((v) => !v)}
-          aria-label="Toggle navigation menu"
-          className="inline-flex items-center justify-center w-9 h-9 rounded text-on-navy hover:bg-navy-elevated"
-        >
-          <span className="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
-        </button>
+        <div className="flex items-center gap-gutter-sm">
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} variant="header" />
+          <button
+            type="button"
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-label="Toggle navigation menu"
+            className="inline-flex items-center justify-center w-9 h-9 rounded text-on-navy hover:bg-navy-elevated"
+          >
+            <span className="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
       </header>
 
       {/* Persistent Sidebar Navigation */}
@@ -73,9 +83,14 @@ export default function AppShell({ offlineMode, onToggleOffline, children }) {
           </nav>
         </div>
 
-        {/* Engine Mode Switch + Analyst Footer */}
+        {/* Theme Switch + Engine Mode Switch + Analyst Footer */}
         <div className="flex flex-col">
-          <div className="px-gutter-lg pb-gutter-md">
+          <div className="px-gutter-lg pb-gutter-md flex flex-col gap-gutter-sm">
+            <div className="p-3 rounded bg-navy-elevated border border-navy-border flex flex-col gap-2">
+              <span className="font-label text-label-sm text-on-navy-elevated">Appearance</span>
+              <ThemeToggle theme={theme} onToggle={onToggleTheme} variant="sidebar" />
+            </div>
+
             <div className="p-3 rounded bg-navy-elevated border border-navy-border flex flex-col gap-2">
               <div className="flex items-center justify-between">
                 <span className="font-label text-label-sm text-on-navy-elevated">Execution Mode</span>

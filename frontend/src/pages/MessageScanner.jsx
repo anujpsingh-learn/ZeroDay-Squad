@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { api } from '../api';
 import { RiskBadge } from '../components/RiskBadge';
+import { GlowCard } from '@/components/ui/spotlight-card';
 
 const SAMPLES = {
   payroll:
@@ -44,7 +45,8 @@ export default function MessageScanner({ offlineMode }) {
   const score = report?.risk_score ?? 89;
   const level = report?.risk_level ?? 'Critical';
   const scoreColor =
-    score >= 60 ? 'text-light-error' : score >= 25 ? 'text-warning' : 'text-success';
+    score >= 60 ? 'text-light-error dark:text-dark-error' : score >= 25 ? 'text-warning dark:text-dark-tertiary' : 'text-success dark:text-dark-secondary';
+  const cardGlow = score >= 60 ? 'red' : score >= 25 ? 'orange' : 'green';
 
   const embedded = report?.embedded_links || { count: 0, malicious_count: 0, items: [] };
   const redaction = report?.privacy_redaction;
@@ -53,15 +55,15 @@ export default function MessageScanner({ offlineMode }) {
     <>
       <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
         <div>
-          <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
+          <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
             Phishing Message Scanner
           </h1>
-          <p className="font-body text-body-md text-light-on-surface-variant">
+          <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Analyze suspicious SMS, WhatsApp messages, and emails using on-device NLP social-engineering detection.
           </p>
         </div>
         {report && (
-          <span className="inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container self-start sm:self-auto">
+          <span className="inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container self-start sm:self-auto">
             <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
               {report.offline_mode ? 'offline_bolt' : 'cloud_sync'}
             </span>
@@ -73,7 +75,7 @@ export default function MessageScanner({ offlineMode }) {
       </header>
 
       {/* Message Input Area */}
-      <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+      <GlowCard customSize glowColor="purple" className="rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -81,7 +83,7 @@ export default function MessageScanner({ offlineMode }) {
           }}
           className="flex flex-col gap-gutter-md"
         >
-          <label htmlFor="message-input" className="font-label text-label-md text-light-on-surface">
+          <label htmlFor="message-input" className="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
             Message Content
           </label>
           <textarea
@@ -90,19 +92,19 @@ export default function MessageScanner({ offlineMode }) {
             value={msgInput}
             onChange={(e) => setMsgInput(e.target.value)}
             placeholder="Paste a suspicious SMS, email or message..."
-            className="w-full px-4 py-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:border-electric-blue focus:ring-1 focus:ring-electric-blue"
+            className="w-full px-4 py-3 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body text-body-md placeholder:text-light-outline dark:placeholder:text-dark-outline focus:border-electric-blue focus:ring-1 focus:ring-electric-blue"
           />
 
           <div className="flex flex-wrap items-center justify-between gap-gutter-md">
             <div className="flex flex-wrap items-center gap-gutter-sm">
-              <span className="font-label text-label-sm text-light-on-surface-variant">Sample presets:</span>
+              <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sample presets:</span>
               <button
                 type="button"
                 onClick={() => {
                   setMsgInput(SAMPLES.payroll);
                   runScan(SAMPLES.payroll);
                 }}
-                className="px-2.5 py-1 rounded bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-sm"
+                className="px-2.5 py-1 rounded bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-highest font-label text-label-sm"
               >
                 Payroll Phish
               </button>
@@ -112,7 +114,7 @@ export default function MessageScanner({ offlineMode }) {
                   setMsgInput(SAMPLES.kyc);
                   runScan(SAMPLES.kyc);
                 }}
-                className="px-2.5 py-1 rounded bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-sm"
+                className="px-2.5 py-1 rounded bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-highest font-label text-label-sm"
               >
                 Banking KYC + PII
               </button>
@@ -122,7 +124,7 @@ export default function MessageScanner({ offlineMode }) {
                   setMsgInput(SAMPLES.safe);
                   runScan(SAMPLES.safe);
                 }}
-                className="px-2.5 py-1 rounded bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-sm"
+                className="px-2.5 py-1 rounded bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-highest font-label text-label-sm"
               >
                 Legitimate Receipt
               </button>
@@ -136,74 +138,74 @@ export default function MessageScanner({ offlineMode }) {
               <span className="font-label text-label-lg">{loading ? 'Analyzing...' : 'Analyze Message'}</span>
             </button>
           </div>
-          {error && <p className="font-body text-body-md text-light-error">{error}</p>}
+          {error && <p className="font-body text-body-md text-light-error dark:text-dark-error">{error}</p>}
         </form>
-      </section>
+      </GlowCard>
 
       {report && (
         <>
           {/* Classification & Risk Score */}
           <section className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-            <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
-              <span className="font-label text-label-md text-light-on-surface-variant">Message Classification</span>
+            <GlowCard customSize glowColor={cardGlow} className="rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
+              <span className="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Message Classification</span>
               <div className="flex items-center gap-gutter-sm">
                 <span
                   className={`material-symbols-outlined text-[24px] ${
-                    score >= 60 ? 'text-light-error' : score >= 25 ? 'text-warning' : 'text-success'
+                    score >= 60 ? 'text-light-error dark:text-dark-error' : score >= 25 ? 'text-warning dark:text-dark-tertiary' : 'text-success dark:text-dark-secondary'
                   }`}
                   aria-hidden="true"
                 >
                   {score >= 60 ? 'phishing' : score >= 25 ? 'warning' : 'verified_user'}
                 </span>
-                <span className="font-headline text-headline-md text-light-on-surface">{report.classification}</span>
+                <span className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">{report.classification}</span>
               </div>
-              <span className="font-body text-body-md text-light-on-surface-variant">{report.classification_subtitle}</span>
-            </article>
+              <span className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">{report.classification_subtitle}</span>
+            </GlowCard>
 
-            <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
-              <span className="font-label text-label-md text-light-on-surface-variant">Risk Score</span>
+            <GlowCard customSize glowColor={cardGlow} className="rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
+              <span className="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Risk Score</span>
               <div className="flex items-baseline gap-gutter-sm">
                 <span className={`font-headline text-headline-lg-mobile lg:text-headline-lg tabular-nums ${scoreColor}`}>
                   {score} / 100
                 </span>
                 <RiskBadge level={level} />
               </div>
-              <span className="font-body text-body-md text-light-on-surface-variant">
+              <span className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
                 Model confidence: {report.model_confidence}%
               </span>
-            </article>
+            </GlowCard>
 
-            <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
-              <span className="font-label text-label-md text-light-on-surface-variant">Embedded Links</span>
-              <span className="font-headline text-headline-md text-light-on-surface tabular-nums">
+            <GlowCard customSize glowColor={embedded.malicious_count > 0 ? 'red' : 'blue'} className="rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
+              <span className="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Embedded Links</span>
+              <span className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
                 {embedded.count === 0
                   ? '0 Links Found'
                   : embedded.malicious_count > 0
                   ? `${embedded.malicious_count} Malicious URL`
                   : `${embedded.count} Clean URL`}
               </span>
-              <span className="font-mono text-mono-sm text-light-on-surface-variant truncate">
+              <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
                 {embedded.items[0]?.domain || 'No external URLs embedded'}
               </span>
-            </article>
+            </GlowCard>
           </section>
 
           {/* Highlighted Suspicious Keywords & Phishing Indicators */}
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
-            <article className="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <GlowCard customSize glowColor="blue" className="lg:col-span-7 rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
               <div className="flex items-center justify-between">
-                <h2 className="font-title text-title-lg text-light-on-surface">Suspicious Keywords Highlighted</h2>
-                <span className={`font-label text-label-md ${report.trigger_count > 0 ? 'text-light-error' : 'text-success'}`}>
+                <h2 className="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Suspicious Keywords Highlighted</h2>
+                <span className={`font-label text-label-md ${report.trigger_count > 0 ? 'text-light-error dark:text-dark-error' : 'text-success dark:text-dark-secondary'}`}>
                   {report.trigger_count} trigger{report.trigger_count === 1 ? '' : 's'} found
                 </span>
               </div>
-              <div className="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-lg text-light-on-surface leading-relaxed">
+              <div className="p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-lg text-light-on-surface dark:text-dark-on-surface leading-relaxed">
                 {(report.highlighted_segments || []).map((seg, idx) => {
                   if (seg.kind === 'url') {
                     return (
                       <mark
                         key={idx}
-                        className="px-1.5 py-0.5 rounded bg-warning-container text-on-warning-container font-mono text-mono-md break-all"
+                        className="px-1.5 py-0.5 rounded bg-warning-container dark:bg-dark-tertiary-container text-on-warning-container dark:text-dark-on-tertiary-container font-mono text-mono-md break-all"
                       >
                         {seg.text}
                       </mark>
@@ -213,7 +215,7 @@ export default function MessageScanner({ offlineMode }) {
                     return (
                       <mark
                         key={idx}
-                        className="px-1.5 py-0.5 rounded bg-light-error-container text-light-on-error-container font-medium"
+                        className="px-1.5 py-0.5 rounded bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-medium"
                       >
                         {seg.text}
                       </mark>
@@ -225,76 +227,81 @@ export default function MessageScanner({ offlineMode }) {
 
               {/* On-Device PII Redaction Guard */}
               {redaction && (
-                <div className="p-3.5 rounded bg-light-surface border border-light-outline-variant flex flex-col gap-1.5">
+                <div className="p-3.5 rounded bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-1.5">
                   <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <span className="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface">
-                      <span className="material-symbols-outlined text-electric-blue text-[18px]" aria-hidden="true">
+                    <span className="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+                      <span className="material-symbols-outlined text-electric-blue dark:text-dark-secondary text-[18px]" aria-hidden="true">
                         verified_user
                       </span>
                       On-Device PII Redaction Guard
                     </span>
-                    <span className="font-label text-label-sm text-success">
+                    <span className="font-label text-label-sm text-success dark:text-dark-secondary">
                       {redaction.total_redacted} sensitive field{redaction.total_redacted === 1 ? '' : 's'} masked locally
                     </span>
                   </div>
-                  <p className="font-mono text-mono-sm text-light-on-surface-variant break-words">
+                  <p className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant break-words">
                     {redaction.sanitized_text}
                   </p>
                 </div>
               )}
-            </article>
+            </GlowCard>
 
-            <article className="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
-              <h2 className="font-title text-title-lg text-light-on-surface">Detected Phishing Indicators</h2>
+            <GlowCard customSize glowColor={cardGlow} className="lg:col-span-5 rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <h2 className="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Detected Phishing Indicators</h2>
               <ul className="flex flex-col gap-gutter-sm">
                 {(report.indicators || []).map((ind, i) => (
-                  <li key={i} className="p-3 rounded bg-light-surface border border-light-outline-variant flex items-start gap-gutter-sm">
+                  <li key={i} className="p-3 rounded bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant flex items-start gap-gutter-sm">
                     <span
                       className={`material-symbols-outlined text-[18px] mt-0.5 ${
                         ind.severity === 'error'
-                          ? 'text-light-error'
+                          ? 'text-light-error dark:text-dark-error'
                           : ind.severity === 'warning'
-                          ? 'text-warning'
-                          : 'text-success'
+                          ? 'text-warning dark:text-dark-tertiary'
+                          : 'text-success dark:text-dark-secondary'
                       }`}
                       aria-hidden="true"
                     >
                       {ind.icon || 'warning'}
                     </span>
                     <div>
-                      <p className="font-label text-label-md text-light-on-surface">{ind.title}</p>
-                      <p className="font-body text-body-md text-light-on-surface-variant">{ind.description}</p>
+                      <p className="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">{ind.title}</p>
+                      <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">{ind.description}</p>
                     </div>
                   </li>
                 ))}
               </ul>
-            </article>
+            </GlowCard>
           </section>
 
           {/* AI Explanation & Recommended Safety Actions */}
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
-            <article className="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <GlowCard customSize glowColor="blue" className="lg:col-span-7 rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
               <div className="flex items-center gap-gutter-sm">
-                <span className="material-symbols-outlined text-electric-blue text-[22px]" aria-hidden="true">auto_awesome</span>
-                <h2 className="font-title text-title-lg text-light-on-surface">AI-Generated Explanation</h2>
+                <span className="material-symbols-outlined text-electric-blue dark:text-dark-secondary text-[22px]" aria-hidden="true">auto_awesome</span>
+                <h2 className="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">AI-Generated Explanation</h2>
               </div>
-              <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+              <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
                 {report.explanation}
               </p>
               {report.agent_trace?.length > 0 && (
-                <div className="pt-2 border-t border-light-outline-variant flex flex-col gap-1.5">
-                  <span className="font-label text-label-sm text-light-on-surface-variant">Execution Pipeline</span>
+                <div className="pt-2 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-1.5">
+                  <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Execution Pipeline</span>
                   {report.agent_trace.map((step, i) => (
                     <div key={i} className="flex items-center justify-between gap-2 text-body-md">
-                      <span className="font-label text-label-md text-light-on-surface">{step.agent}</span>
-                      <span className="font-body text-label-sm text-light-on-surface-variant text-right">{step.detail}</span>
+                      <span className="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">{step.agent}</span>
+                      <span className="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right">{step.detail}</span>
                     </div>
                   ))}
                 </div>
               )}
-            </article>
+            </GlowCard>
 
-            <article className="lg:col-span-5 bg-navy text-on-navy rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <GlowCard
+              customSize
+              glowColor="blue"
+              style={{ '--card-bg': '#0B1326', '--card-border': '#222A3D' }}
+              className="lg:col-span-5 text-on-navy rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md"
+            >
               <h2 className="font-title text-title-lg text-on-navy">Recommended Safety Actions</h2>
               <ul className="flex flex-col gap-gutter-sm text-body-md text-on-navy-elevated">
                 {(report.recommendations || []).map((rec, i) => (
@@ -306,7 +313,7 @@ export default function MessageScanner({ offlineMode }) {
                   </li>
                 ))}
               </ul>
-            </article>
+            </GlowCard>
           </section>
         </>
       )}

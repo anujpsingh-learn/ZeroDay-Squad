@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { api } from '../api';
 import { StatusPill } from '../components/RiskBadge';
+import { GlowCard } from '@/components/ui/spotlight-card';
 
 const PRESET_URLS = [
   { label: 'Phishing Demo', url: 'https://secure-login-verify.net/auth/session?redirect=billing' },
@@ -48,12 +49,15 @@ export default function UrlScanner({ offlineMode }) {
   const ringColor =
     score >= 60 ? '#BA1A1A' : score >= 25 ? '#B45309' : '#047857';
 
+  const cardGlow =
+    score >= 60 ? 'red' : score >= 25 ? 'orange' : 'green';
+
   const pillClass =
     score >= 60
-      ? 'bg-light-error-container text-light-on-error-container'
+      ? 'bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container'
       : score >= 25
-      ? 'bg-warning-container text-on-warning-container'
-      : 'bg-success-container text-on-success-container';
+      ? 'bg-warning-container dark:bg-dark-tertiary-container text-on-warning-container dark:text-dark-on-tertiary-container'
+      : 'bg-success-container dark:bg-dark-secondary-container text-on-success-container dark:text-dark-on-secondary-container';
 
   const cards = report?.technical_cards;
 
@@ -61,15 +65,15 @@ export default function UrlScanner({ offlineMode }) {
     <>
       <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
         <div>
-          <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
+          <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
             URL Threat Scanner
           </h1>
-          <p className="font-body text-body-md text-light-on-surface-variant">
+          <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Inspect domain reputation, TLS certificates, redirect chains, and lexical phishing patterns.
           </p>
         </div>
         {report && (
-          <span className="inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container self-start sm:self-auto">
+          <span className="inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container self-start sm:self-auto">
             <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
               {report.offline_mode ? 'offline_bolt' : 'cloud_sync'}
             </span>
@@ -81,7 +85,7 @@ export default function UrlScanner({ offlineMode }) {
       </header>
 
       {/* Large URL Input Bar */}
-      <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+      <GlowCard customSize glowColor="blue" className="rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -91,7 +95,7 @@ export default function UrlScanner({ offlineMode }) {
         >
           <div className="relative flex-1 flex items-center">
             <span
-              className="material-symbols-outlined text-light-outline text-[20px] absolute left-3.5 pointer-events-none"
+              className="material-symbols-outlined text-light-outline dark:text-dark-outline text-[20px] absolute left-3.5 pointer-events-none"
               aria-hidden="true"
             >
               language
@@ -101,7 +105,7 @@ export default function UrlScanner({ offlineMode }) {
               value={urlInput}
               onChange={(e) => setUrlInput(e.target.value)}
               placeholder="Paste a website URL to check its safety..."
-              className="w-full pl-11 pr-4 py-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-mono text-mono-md placeholder:text-light-outline focus:border-electric-blue focus:ring-1 focus:ring-electric-blue"
+              className="w-full pl-11 pr-4 py-3 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-mono text-mono-md placeholder:text-light-outline dark:placeholder:text-dark-outline focus:border-electric-blue focus:ring-1 focus:ring-electric-blue"
             />
           </div>
           <button
@@ -115,7 +119,7 @@ export default function UrlScanner({ offlineMode }) {
         </form>
 
         <div className="flex flex-wrap items-center gap-gutter-sm">
-          <span className="font-label text-label-sm text-light-on-surface-variant">Sample presets:</span>
+          <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sample presets:</span>
           {PRESET_URLS.map((p) => (
             <button
               key={p.label}
@@ -124,7 +128,7 @@ export default function UrlScanner({ offlineMode }) {
                 setUrlInput(p.url);
                 runScan(p.url);
               }}
-              className="px-2.5 py-1 rounded bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-sm"
+              className="px-2.5 py-1 rounded bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-highest font-label text-label-sm"
             >
               {p.label}
             </button>
@@ -132,17 +136,17 @@ export default function UrlScanner({ offlineMode }) {
         </div>
 
         {loading && (
-          <div className="flex items-center gap-gutter-md p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
-            <span className="material-symbols-outlined text-electric-blue text-[20px] animate-spin" aria-hidden="true">
+          <div className="flex items-center gap-gutter-md p-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <span className="material-symbols-outlined text-electric-blue dark:text-dark-secondary text-[20px] animate-spin" aria-hidden="true">
               progress_activity
             </span>
             <div className="flex-1">
-              <p className="font-label text-label-md text-light-on-surface">
+              <p className="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
                 {offlineMode
                   ? 'Running on-device lexical & RandomForest ML inspection...'
                   : 'Running hybrid inspection (On-Device ML, RDAP, TLS, Redirects, Gemini Agent)...'}
               </p>
-              <div className="w-full h-1.5 rounded-full bg-light-surface-container mt-1.5 overflow-hidden">
+              <div className="w-full h-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-highest mt-1.5 overflow-hidden">
                 <div className="h-full bg-electric-blue rounded-full w-3/4" />
               </div>
             </div>
@@ -150,18 +154,18 @@ export default function UrlScanner({ offlineMode }) {
         )}
 
         {error && (
-          <p className="font-body text-body-md text-light-error">{error}</p>
+          <p className="font-body text-body-md text-light-error dark:text-dark-error">{error}</p>
         )}
-      </section>
+      </GlowCard>
 
       {/* Risk Score + Risk Level Spectrum */}
       {report && (
         <>
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
-            <article className="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex items-center gap-gutter-lg">
+            <GlowCard customSize glowColor={cardGlow} className="lg:col-span-5 rounded-md p-gutter-lg shadow-sm flex items-center gap-gutter-lg">
               <div className="relative w-32 h-32 shrink-0 flex items-center justify-center">
                 <svg className="w-32 h-32 -rotate-90" viewBox="0 0 120 120" aria-hidden="true">
-                  <circle cx="60" cy="60" r="50" fill="none" stroke="#E2E7FF" strokeWidth="10" />
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" className="text-light-surface-dim dark:text-dark-surface-container-highest" strokeWidth="10" />
                   <circle
                     cx="60"
                     cy="60"
@@ -175,42 +179,42 @@ export default function UrlScanner({ offlineMode }) {
                   />
                 </svg>
                 <div className="absolute flex flex-col items-center">
-                  <span className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface tabular-nums">
+                  <span className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">
                     {score}
                   </span>
-                  <span className="font-label text-label-sm text-light-on-surface-variant">/ 100</span>
+                  <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">/ 100</span>
                 </div>
               </div>
               <div className="flex flex-col gap-gutter-sm">
                 <span className={`self-start px-3 py-1 rounded-full font-label text-label-md ${pillClass}`}>
                   {level} Risk
                 </span>
-                <h2 className="font-title text-title-lg text-light-on-surface">{report.verdict_title}</h2>
-                <p className="font-body text-body-md text-light-on-surface-variant">{report.verdict_subtitle}</p>
+                <h2 className="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">{report.verdict_title}</h2>
+                <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">{report.verdict_subtitle}</p>
               </div>
-            </article>
+            </GlowCard>
 
-            <article className="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <GlowCard customSize glowColor="blue" className="lg:col-span-7 rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
               <div>
-                <h2 className="font-title text-title-md text-light-on-surface">Risk Classification Scale</h2>
-                <p className="font-body text-body-md text-light-on-surface-variant">
+                <h2 className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Risk Classification Scale</h2>
+                <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
                   Evaluated across 20 lexical features, brand lookalike checks, and threat-intelligence signals (Confidence: {report.model_confidence}%)
                 </p>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
                 {[
-                  { name: 'Low', range: '0 - 24', textCls: 'text-success', activeCls: 'border-2 border-success bg-success-container text-on-success-container' },
-                  { name: 'Medium', range: '25 - 59', textCls: 'text-warning', activeCls: 'border-2 border-warning bg-warning-container text-on-warning-container' },
-                  { name: 'High', range: '60 - 79', textCls: 'text-light-error', activeCls: 'border-2 border-light-error bg-light-error-container text-light-on-error-container' },
-                  { name: 'Critical', range: '80 - 100', textCls: 'text-light-error', activeCls: 'border-2 border-light-error bg-light-error-container text-light-on-error-container' },
+                  { name: 'Low', range: '0 - 24', textCls: 'text-success dark:text-dark-secondary', activeCls: 'border-2 border-success bg-success-container dark:bg-dark-secondary-container text-on-success-container dark:text-dark-on-secondary-container' },
+                  { name: 'Medium', range: '25 - 59', textCls: 'text-warning dark:text-dark-tertiary', activeCls: 'border-2 border-warning bg-warning-container dark:bg-dark-tertiary-container text-on-warning-container dark:text-dark-on-tertiary-container' },
+                  { name: 'High', range: '60 - 79', textCls: 'text-light-error dark:text-dark-error', activeCls: 'border-2 border-light-error bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container' },
+                  { name: 'Critical', range: '80 - 100', textCls: 'text-light-error dark:text-dark-error', activeCls: 'border-2 border-light-error bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container' },
                 ].map((tier) => {
                   const active = level === tier.name;
                   return (
                     <div
                       key={tier.name}
                       className={`p-3 rounded text-center ${
-                        active ? tier.activeCls : 'border border-light-outline-variant bg-light-surface'
+                        active ? tier.activeCls : 'border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface'
                       }`}
                     >
                       <span className={`font-label text-label-md block ${active ? '' : tier.textCls}`}>
@@ -221,41 +225,41 @@ export default function UrlScanner({ offlineMode }) {
                   );
                 })}
               </div>
-            </article>
+            </GlowCard>
           </section>
 
           {/* 6 Technical Analysis Cards */}
           <section aria-label="Technical Analysis" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
-            <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
+            <GlowCard customSize glowColor="blue" className="rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-title text-title-md text-light-on-surface">Domain Information</h3>
+                <h3 className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Domain Information</h3>
                 <StatusPill status={cards.domain_info.status} />
               </div>
-              <p className="font-mono text-mono-md text-light-on-surface">{cards.domain_info.headline}</p>
-              <p className="font-body text-body-md text-light-on-surface-variant">{cards.domain_info.details}</p>
-            </article>
+              <p className="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface">{cards.domain_info.headline}</p>
+              <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">{cards.domain_info.details}</p>
+            </GlowCard>
 
-            <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
+            <GlowCard customSize glowColor="blue" className="rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-title text-title-md text-light-on-surface">HTTPS Status</h3>
+                <h3 className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">HTTPS Status</h3>
                 <StatusPill status={cards.https_status.status} />
               </div>
-              <p className="font-mono text-mono-md text-light-on-surface">{cards.https_status.headline}</p>
-              <p className="font-body text-body-md text-light-on-surface-variant">{cards.https_status.details}</p>
-            </article>
+              <p className="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface">{cards.https_status.headline}</p>
+              <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">{cards.https_status.details}</p>
+            </GlowCard>
 
-            <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
+            <GlowCard customSize glowColor="blue" className="rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-title text-title-md text-light-on-surface">URL Structure</h3>
+                <h3 className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">URL Structure</h3>
                 <StatusPill status={cards.url_structure.status} />
               </div>
-              <p className="font-mono text-mono-md text-light-on-surface">{cards.url_structure.headline}</p>
-              <p className="font-body text-body-md text-light-on-surface-variant">{cards.url_structure.details}</p>
-            </article>
+              <p className="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface">{cards.url_structure.headline}</p>
+              <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">{cards.url_structure.details}</p>
+            </GlowCard>
 
-            <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
+            <GlowCard customSize glowColor={cardGlow} className="rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-title text-title-md text-light-on-surface">Suspicious Keywords</h3>
+                <h3 className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Suspicious Keywords</h3>
                 <StatusPill status={cards.suspicious_keywords.status} />
               </div>
               {cards.suspicious_keywords.keywords?.length > 0 ? (
@@ -263,59 +267,59 @@ export default function UrlScanner({ offlineMode }) {
                   {cards.suspicious_keywords.keywords.map((kw) => (
                     <span
                       key={kw}
-                      className="px-2 py-0.5 rounded bg-light-error-container text-light-on-error-container font-mono text-mono-sm"
+                      className="px-2 py-0.5 rounded bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-mono text-mono-sm"
                     >
                       {kw}
                     </span>
                   ))}
                 </div>
               ) : (
-                <p className="font-mono text-mono-md text-success">0 triggers</p>
+                <p className="font-mono text-mono-md text-success dark:text-dark-secondary">0 triggers</p>
               )}
-              <p className="font-body text-body-md text-light-on-surface-variant">{cards.suspicious_keywords.details}</p>
-            </article>
+              <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">{cards.suspicious_keywords.details}</p>
+            </GlowCard>
 
-            <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
+            <GlowCard customSize glowColor="orange" className="rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-title text-title-md text-light-on-surface">Redirect Information</h3>
+                <h3 className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Redirect Information</h3>
                 <StatusPill status={cards.redirect_info.status} />
               </div>
-              <p className="font-mono text-mono-md text-light-on-surface truncate">{cards.redirect_info.headline}</p>
-              <p className="font-body text-body-md text-light-on-surface-variant">{cards.redirect_info.details}</p>
-            </article>
+              <p className="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface truncate">{cards.redirect_info.headline}</p>
+              <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">{cards.redirect_info.details}</p>
+            </GlowCard>
 
-            <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
+            <GlowCard customSize glowColor={cardGlow} className="rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-title text-title-md text-light-on-surface">Threat Intel Results</h3>
+                <h3 className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Threat Intel Results</h3>
                 <StatusPill status={cards.threat_intel.status} />
               </div>
-              <p className="font-mono text-mono-md text-light-on-surface">{cards.threat_intel.headline}</p>
-              <p className="font-body text-body-md text-light-on-surface-variant">{cards.threat_intel.details}</p>
-            </article>
+              <p className="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface">{cards.threat_intel.headline}</p>
+              <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">{cards.threat_intel.details}</p>
+            </GlowCard>
           </section>
 
           {/* Explanation & Recommendations */}
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
-            <article className="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <GlowCard customSize glowColor="blue" className="lg:col-span-7 rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
               <div className="flex items-center gap-gutter-sm">
-                <span className="material-symbols-outlined text-electric-blue text-[22px]" aria-hidden="true">psychology</span>
-                <h2 className="font-title text-title-lg text-light-on-surface">Why was this URL flagged?</h2>
+                <span className="material-symbols-outlined text-electric-blue dark:text-dark-secondary text-[22px]" aria-hidden="true">psychology</span>
+                <h2 className="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Why was this URL flagged?</h2>
               </div>
-              <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+              <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
                 {report.explanation}
               </p>
               <div className="flex flex-col gap-gutter-sm pt-gutter-xs">
-                <span className="font-label text-label-md text-light-on-surface">Detected Indicators</span>
-                <ul className="flex flex-col gap-gutter-xs text-body-md text-light-on-surface-variant">
+                <span className="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Detected Indicators</span>
+                <ul className="flex flex-col gap-gutter-xs text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
                   {(report.indicators || []).map((ind, i) => (
                     <li key={i} className="flex items-center gap-gutter-sm">
                       <span
                         className={`material-symbols-outlined text-[18px] ${
                           ind.severity === 'error'
-                            ? 'text-light-error'
+                            ? 'text-light-error dark:text-dark-error'
                             : ind.severity === 'warning'
-                            ? 'text-warning'
-                            : 'text-success'
+                            ? 'text-warning dark:text-dark-tertiary'
+                            : 'text-success dark:text-dark-secondary'
                         }`}
                         aria-hidden="true"
                       >
@@ -326,9 +330,14 @@ export default function UrlScanner({ offlineMode }) {
                   ))}
                 </ul>
               </div>
-            </article>
+            </GlowCard>
 
-            <article className="lg:col-span-5 bg-navy text-on-navy rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <GlowCard
+              customSize
+              glowColor="blue"
+              style={{ '--card-bg': '#0B1326', '--card-border': '#222A3D' }}
+              className="lg:col-span-5 text-on-navy rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md"
+            >
               <div className="flex flex-col gap-gutter-md">
                 <h2 className="font-title text-title-lg text-on-navy">Security Recommendations</h2>
                 <ul className="flex flex-col gap-gutter-sm text-body-md text-on-navy-elevated">
@@ -348,7 +357,7 @@ export default function UrlScanner({ offlineMode }) {
               >
                 <span className="font-label text-label-lg">View in Scan History</span>
               </Link>
-            </article>
+            </GlowCard>
           </section>
         </>
       )}

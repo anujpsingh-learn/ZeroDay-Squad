@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api, formatShortTime } from '../api';
 import { RiskBadge } from '../components/RiskBadge';
+import { GlowCard } from '@/components/ui/spotlight-card';
 
 const BAR_COLORS = ['bg-electric-blue', 'bg-cyan-accent', 'bg-warning', 'bg-light-error'];
 
@@ -69,11 +70,11 @@ export default function DashboardOverview({ offlineMode }) {
   };
 
   const labelColor = (status) => {
-    if (status === 'error') return 'text-light-error';
-    if (status === 'warn') return 'text-warning';
-    if (status === 'ok') return 'text-success';
-    if (status === 'loading') return 'text-electric-blue';
-    return 'text-light-on-surface-variant';
+    if (status === 'error') return 'text-light-error dark:text-dark-error';
+    if (status === 'warn') return 'text-warning dark:text-dark-tertiary';
+    if (status === 'ok') return 'text-success dark:text-dark-secondary';
+    if (status === 'loading') return 'text-electric-blue dark:text-dark-primary';
+    return 'text-light-on-surface-variant dark:text-dark-on-surface-variant';
   };
 
   const totalScans = stats?.total_scans ?? 8;
@@ -89,21 +90,21 @@ export default function DashboardOverview({ offlineMode }) {
       {/* Welcome Header */}
       <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
         <div>
-          <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
+          <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
             Welcome to CyberShield AI
           </h1>
-          <p className="font-body text-body-md text-light-on-surface-variant">
+          <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Your digital security command centre — Detect Before They Attack.
           </p>
         </div>
         <div
           className={`inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-full self-start sm:self-auto ${
             offlineMode
-              ? 'bg-light-secondary-container text-light-on-secondary-container'
-              : 'bg-success-container text-on-success-container'
+              ? 'bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container'
+              : 'bg-success-container dark:bg-dark-secondary-container text-on-success-container dark:text-dark-on-secondary-container'
           }`}
         >
-          <span className={`w-2 h-2 rounded-full ${offlineMode ? 'bg-cyan-accent' : 'bg-success'}`} />
+          <span className={`w-2 h-2 rounded-full ${offlineMode ? 'bg-cyan-accent dark:bg-cyan-bright' : 'bg-success'}`} />
           <span className="font-label text-label-md">
             {offlineMode ? 'On-Device Offline Protection Active' : 'Hybrid AI + Threat Intel Active'}
           </span>
@@ -112,68 +113,68 @@ export default function DashboardOverview({ offlineMode }) {
 
       {/* 4 Statistics Cards */}
       <section aria-label="Security Metrics" className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
-        <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+        <GlowCard customSize glowColor="blue" className="rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
           <div className="flex items-center justify-between">
-            <span className="font-label text-label-md text-light-on-surface-variant">Total Scans</span>
-            <span className="material-symbols-outlined text-electric-blue text-[20px]" aria-hidden="true">radar</span>
+            <span className="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Total Scans</span>
+            <span className="material-symbols-outlined text-electric-blue dark:text-dark-secondary text-[20px]" aria-hidden="true">radar</span>
           </div>
           <div className="flex items-baseline justify-between gap-gutter-sm">
-            <span className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface tabular-nums">
+            <span className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">
               {totalScans}
             </span>
-            <span className="font-label text-label-md text-success tabular-nums">SQLite Live</span>
+            <span className="font-label text-label-md text-success dark:text-dark-secondary tabular-nums">SQLite Live</span>
           </div>
-        </article>
+        </GlowCard>
 
-        <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+        <GlowCard customSize glowColor="orange" className="rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
           <div className="flex items-center justify-between">
-            <span className="font-label text-label-md text-light-on-surface-variant">Threats Detected</span>
-            <span className="material-symbols-outlined text-warning text-[20px]" aria-hidden="true">gpp_maybe</span>
+            <span className="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Threats Detected</span>
+            <span className="material-symbols-outlined text-warning dark:text-dark-tertiary text-[20px]" aria-hidden="true">gpp_maybe</span>
           </div>
           <div className="flex items-baseline justify-between gap-gutter-sm">
-            <span className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface tabular-nums">
+            <span className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">
               {threatsDetected}
             </span>
-            <span className="font-label text-label-md text-warning tabular-nums">{threatRate}% rate</span>
+            <span className="font-label text-label-md text-warning dark:text-dark-tertiary tabular-nums">{threatRate}% rate</span>
           </div>
-        </article>
+        </GlowCard>
 
-        <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+        <GlowCard customSize glowColor="green" className="rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
           <div className="flex items-center justify-between">
-            <span className="font-label text-label-md text-light-on-surface-variant">Safe URLs</span>
-            <span className="material-symbols-outlined text-success text-[20px]" aria-hidden="true">verified</span>
+            <span className="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Safe URLs</span>
+            <span className="material-symbols-outlined text-success dark:text-dark-secondary text-[20px]" aria-hidden="true">verified</span>
           </div>
           <div className="flex items-baseline justify-between gap-gutter-sm">
-            <span className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface tabular-nums">
+            <span className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">
               {safeUrls}
             </span>
-            <span className="font-label text-label-md text-success tabular-nums">{safeRate}%</span>
+            <span className="font-label text-label-md text-success dark:text-dark-secondary tabular-nums">{safeRate}%</span>
           </div>
-        </article>
+        </GlowCard>
 
-        <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+        <GlowCard customSize glowColor="red" className="rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
           <div className="flex items-center justify-between">
-            <span className="font-label text-label-md text-light-on-surface-variant">High-Risk Threats</span>
-            <span className="material-symbols-outlined text-light-error text-[20px]" aria-hidden="true">report</span>
+            <span className="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">High-Risk Threats</span>
+            <span className="material-symbols-outlined text-light-error dark:text-dark-error text-[20px]" aria-hidden="true">report</span>
           </div>
           <div className="flex items-baseline justify-between gap-gutter-sm">
-            <span className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface tabular-nums">
+            <span className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">
               {highRisk}
             </span>
-            <span className="font-label text-label-md text-light-error tabular-nums">Blocked</span>
+            <span className="font-label text-label-md text-light-error dark:text-dark-error tabular-nums">Blocked</span>
           </div>
-        </article>
+        </GlowCard>
       </section>
 
       {/* Prominent Quick Scanning Section */}
       <section aria-label="Quick Threat Scanners" className="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
-        <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+        <GlowCard customSize glowColor="blue" className="rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
           <div className="flex flex-col gap-gutter-xs">
             <div className="flex items-center gap-gutter-sm">
-              <span className="material-symbols-outlined text-electric-blue text-[20px]" aria-hidden="true">link</span>
-              <h2 className="font-title text-title-lg text-light-on-surface">URL Scanner</h2>
+              <span className="material-symbols-outlined text-electric-blue dark:text-dark-secondary text-[20px]" aria-hidden="true">link</span>
+              <h2 className="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">URL Scanner</h2>
             </div>
-            <p className="font-body text-body-md text-light-on-surface-variant">
+            <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
               Inspect links for phishing domains, brand lookalikes, and lexical anomalies.
             </p>
           </div>
@@ -184,7 +185,7 @@ export default function DashboardOverview({ offlineMode }) {
               value={quickUrl}
               onChange={(e) => setQuickUrl(e.target.value)}
               placeholder="Paste a website URL to check its safety..."
-              className="w-full px-3.5 py-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-mono text-mono-md placeholder:text-light-outline focus:border-electric-blue focus:ring-1 focus:ring-electric-blue"
+              className="w-full px-3.5 py-2.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-mono text-mono-md placeholder:text-light-outline dark:placeholder:text-dark-outline focus:border-electric-blue focus:ring-1 focus:ring-electric-blue"
             />
             <div className="flex items-center justify-between gap-gutter-md flex-wrap">
               <div className="flex items-center gap-2">
@@ -195,7 +196,7 @@ export default function DashboardOverview({ offlineMode }) {
                   <button
                     type="button"
                     onClick={() => navigate('/url-scanner', { state: { result: quickUrlState.data } })}
-                    className="font-label text-label-md text-electric-blue hover:underline"
+                    className="font-label text-label-md text-electric-blue dark:text-dark-secondary hover:underline"
                   >
                     Open Report
                   </button>
@@ -210,15 +211,15 @@ export default function DashboardOverview({ offlineMode }) {
               </button>
             </div>
           </form>
-        </article>
+        </GlowCard>
 
-        <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+        <GlowCard customSize glowColor="purple" className="rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
           <div className="flex flex-col gap-gutter-xs">
             <div className="flex items-center gap-gutter-sm">
-              <span className="material-symbols-outlined text-electric-blue text-[20px]" aria-hidden="true">sms</span>
-              <h2 className="font-title text-title-lg text-light-on-surface">Message Scanner</h2>
+              <span className="material-symbols-outlined text-electric-blue dark:text-dark-secondary text-[20px]" aria-hidden="true">sms</span>
+              <h2 className="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Message Scanner</h2>
             </div>
-            <p className="font-body text-body-md text-light-on-surface-variant">
+            <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
               Analyze SMS, WhatsApp, or emails for social engineering and PII-safe phishing detection.
             </p>
           </div>
@@ -229,7 +230,7 @@ export default function DashboardOverview({ offlineMode }) {
               value={quickMsg}
               onChange={(e) => setQuickMsg(e.target.value)}
               placeholder="Paste a suspicious SMS, email or message..."
-              className="w-full px-3.5 py-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:border-electric-blue focus:ring-1 focus:ring-electric-blue resize-none"
+              className="w-full px-3.5 py-2.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body text-body-md placeholder:text-light-outline dark:placeholder:text-dark-outline focus:border-electric-blue focus:ring-1 focus:ring-electric-blue resize-none"
             />
             <div className="flex items-center justify-between gap-gutter-md flex-wrap">
               <div className="flex items-center gap-2">
@@ -240,7 +241,7 @@ export default function DashboardOverview({ offlineMode }) {
                   <button
                     type="button"
                     onClick={() => navigate('/message-scanner', { state: { result: quickMsgState.data } })}
-                    className="font-label text-label-md text-electric-blue hover:underline"
+                    className="font-label text-label-md text-electric-blue dark:text-dark-secondary hover:underline"
                   >
                     Open Report
                   </button>
@@ -255,32 +256,32 @@ export default function DashboardOverview({ offlineMode }) {
               </button>
             </div>
           </form>
-        </article>
+        </GlowCard>
       </section>
 
       {/* Analytics & Security Overview Row */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
-        <article className="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+        <GlowCard customSize glowColor="blue" className="lg:col-span-7 rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="font-title text-title-lg text-light-on-surface">Threat Distribution</h2>
-              <p className="font-body text-body-md text-light-on-surface-variant">
+              <h2 className="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Threat Distribution</h2>
+              <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
                 Detected threat categories across local &amp; hybrid scans
               </p>
             </div>
-            <span className="font-label text-label-md text-electric-blue tabular-nums">{threatsDetected} Threats</span>
+            <span className="font-label text-label-md text-electric-blue dark:text-dark-secondary tabular-nums">{threatsDetected} Threats</span>
           </div>
 
           <div className="flex flex-col gap-gutter-md">
             {(stats?.distribution || []).map((item, idx) => (
               <div key={item.label} className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="font-label text-label-md text-light-on-surface">{item.label}</span>
-                  <span className="font-mono text-mono-md text-light-on-surface tabular-nums">
+                  <span className="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">{item.label}</span>
+                  <span className="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
                     {item.percent}% ({item.count})
                   </span>
                 </div>
-                <div className="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+                <div className="w-full h-2.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-highest overflow-hidden">
                   <div
                     className={`h-full ${BAR_COLORS[idx % BAR_COLORS.length]} rounded-full transition-all duration-surface-enter`}
                     style={{ width: `${Math.max(item.percent, 4)}%` }}
@@ -289,9 +290,14 @@ export default function DashboardOverview({ offlineMode }) {
               </div>
             ))}
           </div>
-        </article>
+        </GlowCard>
 
-        <article className="lg:col-span-5 bg-navy text-on-navy rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-lg">
+        <GlowCard
+          customSize
+          glowColor="blue"
+          style={{ '--card-bg': '#0B1326', '--card-border': '#222A3D' }}
+          className="lg:col-span-5 text-on-navy rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-lg"
+        >
           <div>
             <h2 className="font-title text-title-lg text-on-navy">Security Overview</h2>
             <p className="font-body text-body-md text-on-navy-elevated">On-device engine &amp; model telemetry</p>
@@ -333,24 +339,24 @@ export default function DashboardOverview({ offlineMode }) {
               <span className="font-title text-title-md text-on-navy tabular-nums">Synced</span>
             </div>
           </div>
-        </article>
+        </GlowCard>
       </section>
 
       {/* Recent Activity & Detected Threats */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
-        <article className="lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <GlowCard customSize glowColor="blue" className="lg:col-span-6 rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
           <div className="flex items-center justify-between">
-            <h2 className="font-title text-title-lg text-light-on-surface">Recent Scan Activity</h2>
-            <Link to="/scan-history" className="font-label text-label-md text-electric-blue hover:underline">
+            <h2 className="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Recent Scan Activity</h2>
+            <Link to="/scan-history" className="font-label text-label-md text-electric-blue dark:text-dark-secondary hover:underline">
               View all
             </Link>
           </div>
-          <div className="divide-y divide-light-outline-variant">
+          <div className="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
             {(stats?.recent_scans || []).map((item) => (
               <div key={item.id} className="py-3 flex items-center justify-between gap-gutter-md">
                 <div className="min-w-0">
-                  <p className="font-mono text-mono-md text-light-on-surface truncate">{item.target}</p>
-                  <p className="font-body text-body-md text-light-on-surface-variant">
+                  <p className="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface truncate">{item.target}</p>
+                  <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
                     {item.scan_type} · {formatShortTime(item.created_at)}
                   </p>
                 </div>
@@ -358,21 +364,21 @@ export default function DashboardOverview({ offlineMode }) {
               </div>
             ))}
           </div>
-        </article>
+        </GlowCard>
 
-        <article className="lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <GlowCard customSize glowColor="red" className="lg:col-span-6 rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
           <div className="flex items-center justify-between">
-            <h2 className="font-title text-title-lg text-light-on-surface">Recent Detected Threats</h2>
-            <Link to="/threat-intelligence" className="font-label text-label-md text-electric-blue hover:underline">
+            <h2 className="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Recent Detected Threats</h2>
+            <Link to="/threat-intelligence" className="font-label text-label-md text-electric-blue dark:text-dark-secondary hover:underline">
               Threat Feed
             </Link>
           </div>
-          <div className="divide-y divide-light-outline-variant">
+          <div className="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
             {(stats?.recent_threats || []).map((item) => (
               <div key={item.id} className="py-3 flex items-center justify-between gap-gutter-md">
                 <div className="min-w-0">
-                  <p className="font-mono text-mono-md text-light-on-surface truncate">{item.target}</p>
-                  <p className="font-body text-body-md text-light-on-surface-variant">
+                  <p className="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface truncate">{item.target}</p>
+                  <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
                     {item.category} · Score {item.risk_score}/100
                   </p>
                 </div>
@@ -380,7 +386,7 @@ export default function DashboardOverview({ offlineMode }) {
               </div>
             ))}
           </div>
-        </article>
+        </GlowCard>
       </section>
     </>
   );

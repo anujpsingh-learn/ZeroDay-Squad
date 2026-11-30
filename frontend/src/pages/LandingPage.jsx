@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import ThemeToggle from '../components/ThemeToggle';
+import { GlowCard } from '@/components/ui/spotlight-card';
 
 const HERO_IMG =
   'https://lh3.googleusercontent.com/aida/ALJJyrDj-qvaxXVD2-P6HDbuxCdnYI2xfs9RT8GolTgPgszxjpo2vD2o2BdxQ8Bz31G_De7o3Mze9pB5Dx4dvugTi0kBq6ZL49j1MHXIf0pYcCrQpKdZqmapBaWCznD4gmfOjdNRpf1yXzsALjXOwj7wbyLNauwlVx0pS-DRb75EyKw1-kBrXftdwg1-jYsGhd6h-X1ySwbw0Sfzltg9lBKY6YS-UWcaX3k1qa9BtxfFBwt3prktQn25wjpJEA';
 
-export default function LandingPage() {
+export default function LandingPage({ theme, onToggleTheme }) {
   const [imgFailed, setImgFailed] = useState(false);
 
   return (
-    <div className="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+    <div className="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased min-h-screen flex flex-col transition-colors duration-state-change">
       {/* Top Navigation Bar */}
       <header className="sticky top-0 z-30 bg-navy border-b border-navy-border">
         <div className="max-w-7xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
@@ -35,6 +37,7 @@ export default function LandingPage() {
           </nav>
 
           <div className="flex items-center gap-gutter-sm">
+            <ThemeToggle theme={theme} onToggle={onToggleTheme} variant="header" />
             <Link
               to="/dashboard"
               className="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-electric-blue text-on-electric-blue hover:bg-light-primary transition-colors duration-state-change"
@@ -145,55 +148,67 @@ export default function LandingPage() {
         {/* Features Section */}
         <section id="features" className="max-w-7xl mx-auto px-gutter-lg py-section">
           <div className="max-w-2xl mb-gutter-xl flex flex-col gap-gutter-sm">
-            <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+            <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
               Enterprise Threat Inspection, Simplified
             </h2>
-            <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
+            <p className="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
               Purpose-built modules that inspect links, messages, and global threat feeds with transparent risk scoring.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
-            <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md h-full">
-              <span className="w-10 h-10 rounded bg-light-surface-container flex items-center justify-center text-electric-blue">
+            <GlowCard
+              customSize
+              glowColor="blue"
+              className="rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md h-full"
+            >
+              <span className="w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container-high flex items-center justify-center text-electric-blue dark:text-dark-secondary">
                 <span className="material-symbols-outlined text-[22px]" aria-hidden="true">link</span>
               </span>
-              <h3 className="font-title text-title-lg text-light-on-surface">Deep URL Forensics</h3>
-              <p className="font-body text-body-md text-light-on-surface-variant">
+              <h3 className="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Deep URL Forensics</h3>
+              <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
                 Inspects lexical anomalies, brand impersonation, TLS certificates, RDAP domain age, and redirect chains before a click happens.
               </p>
-            </article>
+            </GlowCard>
 
-            <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md h-full">
-              <span className="w-10 h-10 rounded bg-light-surface-container flex items-center justify-center text-electric-blue">
+            <GlowCard
+              customSize
+              glowColor="purple"
+              className="rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md h-full"
+            >
+              <span className="w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container-high flex items-center justify-center text-electric-blue dark:text-dark-secondary">
                 <span className="material-symbols-outlined text-[22px]" aria-hidden="true">mark_email_read</span>
               </span>
-              <h3 className="font-title text-title-lg text-light-on-surface">Phishing Message NLP</h3>
-              <p className="font-body text-body-md text-light-on-surface-variant">
+              <h3 className="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Phishing Message NLP</h3>
+              <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
                 Highlights urgency triggers, KYC/UPI scam lures, and credential-harvesting intent in SMS, WhatsApp, and email text.
               </p>
-            </article>
+            </GlowCard>
 
-            <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md h-full">
-              <span className="w-10 h-10 rounded bg-light-surface-container flex items-center justify-center text-electric-blue">
+            <GlowCard
+              customSize
+              glowColor="green"
+              className="rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md h-full"
+            >
+              <span className="w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container-high flex items-center justify-center text-electric-blue dark:text-dark-secondary">
                 <span className="material-symbols-outlined text-[22px]" aria-hidden="true">hub</span>
               </span>
-              <h3 className="font-title text-title-lg text-light-on-surface">Hybrid AI &amp; Threat Intel</h3>
-              <p className="font-body text-body-md text-light-on-surface-variant">
+              <h3 className="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Hybrid AI &amp; Threat Intel</h3>
+              <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
                 Runs offline on-device ML by default, with optional PII-redacted Gemini threat explanation and VirusTotal checks when online.
               </p>
-            </article>
+            </GlowCard>
           </div>
         </section>
 
         {/* How It Works Section */}
-        <section id="how-it-works" className="bg-light-surface-container-low border-y border-light-outline-variant">
+        <section id="how-it-works" className="bg-light-surface-container-low dark:bg-dark-surface-dim border-y border-light-outline-variant dark:border-dark-outline-variant">
           <div className="max-w-7xl mx-auto px-gutter-lg py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
             <div className="lg:col-span-5 flex flex-col gap-gutter-md">
-              <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
+              <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
                 From Suspicious Input to Clear Verdict in Milliseconds
               </h2>
-              <p className="font-body text-body-md text-light-on-surface-variant">
+              <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
                 Every scan runs through deterministic checks, local ML inference, and explainable scoring from 0 to 100.
               </p>
               <div className="pt-gutter-sm">
@@ -208,42 +223,42 @@ export default function LandingPage() {
             </div>
 
             <div className="lg:col-span-7 flex flex-col gap-gutter-md">
-              <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-start gap-gutter-md">
-                <span className="material-symbols-outlined text-electric-blue text-[22px] mt-0.5" aria-hidden="true">input</span>
+              <GlowCard customSize glowColor="blue" className="rounded-md p-gutter-lg flex items-start gap-gutter-md">
+                <span className="material-symbols-outlined text-electric-blue dark:text-dark-secondary text-[22px] mt-0.5" aria-hidden="true">input</span>
                 <div>
-                  <h3 className="font-title text-title-md text-light-on-surface">Submit URL or Message</h3>
-                  <p className="font-body text-body-md text-light-on-surface-variant">
+                  <h3 className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Submit URL or Message</h3>
+                  <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
                     Paste a link, SMS, WhatsApp message, or email body directly into the scanner.
                   </p>
                 </div>
-              </div>
+              </GlowCard>
 
-              <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-start gap-gutter-md">
-                <span className="material-symbols-outlined text-electric-blue text-[22px] mt-0.5" aria-hidden="true">model_training</span>
+              <GlowCard customSize glowColor="blue" className="rounded-md p-gutter-lg flex items-start gap-gutter-md">
+                <span className="material-symbols-outlined text-electric-blue dark:text-dark-secondary text-[22px] mt-0.5" aria-hidden="true">model_training</span>
                 <div>
-                  <h3 className="font-title text-title-md text-light-on-surface">On-Device ML &amp; PII Protection</h3>
-                  <p className="font-body text-body-md text-light-on-surface-variant">
+                  <h3 className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">On-Device ML &amp; PII Protection</h3>
+                  <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
                     Random Forest and TF-IDF Logistic Regression classify threats locally while redacting sensitive identifiers.
                   </p>
                 </div>
-              </div>
+              </GlowCard>
 
-              <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-start gap-gutter-md">
-                <span className="material-symbols-outlined text-electric-blue text-[22px] mt-0.5" aria-hidden="true">fact_check</span>
+              <GlowCard customSize glowColor="green" className="rounded-md p-gutter-lg flex items-start gap-gutter-md">
+                <span className="material-symbols-outlined text-electric-blue dark:text-dark-secondary text-[22px] mt-0.5" aria-hidden="true">fact_check</span>
                 <div>
-                  <h3 className="font-title text-title-md text-light-on-surface">Explainable Remediation</h3>
-                  <p className="font-body text-body-md text-light-on-surface-variant">
+                  <h3 className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Explainable Remediation</h3>
+                  <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
                     Review plain-English explanations, highlighted keywords, and concrete safety actions.
                   </p>
                 </div>
-              </div>
+              </GlowCard>
             </div>
           </div>
         </section>
 
         {/* About / CTA Band */}
         <section id="about" className="max-w-7xl mx-auto px-gutter-lg py-section">
-          <div className="bg-navy text-on-navy rounded-lg p-gutter-xl lg:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-lg">
+          <div className="bg-navy text-on-navy border border-navy-border rounded-lg p-gutter-xl lg:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-lg">
             <div className="max-w-xl flex flex-col gap-gutter-sm">
               <h2 className="font-headline text-headline-md text-on-navy">
                 Built for Modern Security Teams &amp; Everyday Defenders
@@ -262,13 +277,13 @@ export default function LandingPage() {
         </section>
       </main>
 
-      <footer className="border-t border-light-outline-variant bg-light-surface-container-lowest">
+      <footer className="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
         <div className="max-w-7xl mx-auto px-gutter-lg py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
           <div className="flex items-center gap-gutter-sm">
-            <span className="material-symbols-outlined text-electric-blue text-[18px]" aria-hidden="true">shield_lock</span>
-            <span className="font-label text-label-md text-light-on-surface">CyberShield AI · ZeroDay Squad</span>
+            <span className="material-symbols-outlined text-electric-blue dark:text-dark-secondary text-[18px]" aria-hidden="true">shield_lock</span>
+            <span className="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">CyberShield AI · ZeroDay Squad</span>
           </div>
-          <p className="font-body text-body-md text-light-on-surface-variant">
+          <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Detect Before They Attack. Intelligent, Explainable &amp; Privacy-Preserving Security.
           </p>
         </div>

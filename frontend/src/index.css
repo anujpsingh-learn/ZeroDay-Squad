@@ -16,3 +16,87 @@
   direction: ltr;
   vertical-align: middle;
 }
+
+/* Spotlight GlowCard shared pointer-reactive border & glow */
+:root {
+  --glow-backdrop: #ffffff;
+  --glow-backup-border: #cbd5e1;
+  --glow-spot-opacity: 0.08;
+  --glow-border-opacity: 0.85;
+  --glow-light-opacity: 0.35;
+}
+
+html.dark {
+  --glow-backdrop: #131b2e;
+  --glow-backup-border: #2d3449;
+  --glow-spot-opacity: 0.14;
+  --glow-border-opacity: 0.95;
+  --glow-light-opacity: 0.75;
+}
+
+[data-glow] {
+  --border-size: calc(var(--border, 2) * 1px);
+  --spotlight-size: calc(var(--size, 220) * 1px);
+  --hue: calc(var(--base, 220) + (var(--xp, 0.5) * var(--spread, 200)));
+  background-image: radial-gradient(
+    var(--spotlight-size) var(--spotlight-size) at
+      calc(var(--x, -999) * 1px) calc(var(--y, -999) * 1px),
+    hsl(var(--hue, 220) 90% 62% / var(--glow-spot-opacity)),
+    transparent 75%
+  );
+  background-color: var(--card-bg, var(--glow-backdrop));
+  background-size: calc(100% + (2 * var(--border-size)))
+    calc(100% + (2 * var(--border-size)));
+  background-position: 50% 50%;
+  background-attachment: fixed;
+  border: 1px solid var(--card-border, var(--glow-backup-border));
+  position: relative;
+}
+
+[data-glow]::before,
+[data-glow]::after {
+  pointer-events: none;
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: var(--border-size) solid transparent;
+  border-radius: inherit;
+  background-attachment: fixed;
+  background-size: calc(100% + (2 * var(--border-size)))
+    calc(100% + (2 * var(--border-size)));
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  mask: linear-gradient(transparent, transparent), linear-gradient(white, white);
+  -webkit-mask: linear-gradient(transparent, transparent), linear-gradient(white, white);
+  mask-clip: padding-box, border-box;
+  -webkit-mask-clip: padding-box, border-box;
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+}
+
+[data-glow]::before {
+  background-image: radial-gradient(
+    calc(var(--spotlight-size) * 0.75) calc(var(--spotlight-size) * 0.75) at
+      calc(var(--x, -999) * 1px) calc(var(--y, -999) * 1px),
+    hsl(var(--hue, 220) 95% 55% / var(--glow-border-opacity)),
+    transparent 100%
+  );
+  filter: brightness(1.35);
+}
+
+[data-glow]::after {
+  background-image: radial-gradient(
+    calc(var(--spotlight-size) * 0.45) calc(var(--spotlight-size) * 0.45) at
+      calc(var(--x, -999) * 1px) calc(var(--y, -999) * 1px),
+    hsl(195 100% 80% / var(--glow-light-opacity)),
+    transparent 100%
+  );
+}
+
+[data-glow] > [data-glow-aura] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0.45;
+}
