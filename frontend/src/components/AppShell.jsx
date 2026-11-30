@@ -31,7 +31,7 @@ export default function AppShell({
           <span className="font-title text-title-md text-on-navy">CyberShield AI</span>
         </Link>
         <div className="flex items-center gap-gutter-sm">
-          <ThemeToggle theme={theme} onToggle={onToggleTheme} variant="header" />
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} variant="navy-header" />
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
@@ -47,7 +47,7 @@ export default function AppShell({
       <aside
         className={`${
           mobileOpen ? 'flex' : 'hidden'
-        } lg:flex lg:flex-col w-full lg:w-64 shrink-0 bg-navy text-on-navy border-r border-navy-border lg:min-h-screen justify-between`}
+        } lg:flex lg:flex-col w-full lg:w-64 shrink-0 bg-navy dark:bg-dark-surface-dim text-on-navy border-r border-navy-border dark:border-dark-outline-variant lg:min-h-screen justify-between`}
       >
         <div className="p-gutter-lg flex flex-col gap-gutter-xl">
           <Link to="/" className="hidden lg:flex items-center gap-gutter-sm">

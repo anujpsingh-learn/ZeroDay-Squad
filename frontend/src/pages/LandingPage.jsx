@@ -12,26 +12,26 @@ export default function LandingPage({ theme, onToggleTheme }) {
   return (
     <div className="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased min-h-screen flex flex-col transition-colors duration-state-change">
       {/* Top Navigation Bar */}
-      <header className="sticky top-0 z-30 bg-navy border-b border-navy-border">
+      <header className="sticky top-0 z-30 bg-light-surface-container-lowest/95 dark:bg-dark-surface-dim/95 backdrop-blur border-b border-light-outline-variant dark:border-navy-border">
         <div className="max-w-7xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
-          <a href="#home" className="flex items-center gap-gutter-sm text-on-navy">
+          <a href="#home" className="flex items-center gap-gutter-sm text-light-on-surface dark:text-on-navy">
             <span className="w-9 h-9 rounded bg-electric-blue flex items-center justify-center text-on-electric-blue">
               <span className="material-symbols-outlined text-[20px]" aria-hidden="true">shield_lock</span>
             </span>
-            <span className="font-title text-title-md text-on-navy tracking-tight">CyberShield AI</span>
+            <span className="font-title text-title-md text-light-on-surface dark:text-on-navy tracking-tight">CyberShield AI</span>
           </a>
 
           <nav className="hidden md:flex items-center gap-gutter-xl" aria-label="Primary Navigation">
-            <a href="#home" className="font-label text-label-lg text-on-navy hover:text-cyan-bright transition-colors duration-state-change">
+            <a href="#home" className="font-label text-label-lg text-light-on-surface dark:text-on-navy hover:text-electric-blue dark:hover:text-cyan-bright transition-colors duration-state-change">
               Home
             </a>
-            <a href="#features" className="font-label text-label-lg text-on-navy-elevated hover:text-on-navy transition-colors duration-state-change">
+            <a href="#features" className="font-label text-label-lg text-light-on-surface-variant dark:text-on-navy-elevated hover:text-light-on-surface dark:hover:text-on-navy transition-colors duration-state-change">
               Features
             </a>
-            <a href="#how-it-works" className="font-label text-label-lg text-on-navy-elevated hover:text-on-navy transition-colors duration-state-change">
+            <a href="#how-it-works" className="font-label text-label-lg text-light-on-surface-variant dark:text-on-navy-elevated hover:text-light-on-surface dark:hover:text-on-navy transition-colors duration-state-change">
               How It Works
             </a>
-            <a href="#about" className="font-label text-label-lg text-on-navy-elevated hover:text-on-navy transition-colors duration-state-change">
+            <a href="#about" className="font-label text-label-lg text-light-on-surface-variant dark:text-on-navy-elevated hover:text-light-on-surface dark:hover:text-on-navy transition-colors duration-state-change">
               About
             </a>
           </nav>
@@ -50,19 +50,19 @@ export default function LandingPage({ theme, onToggleTheme }) {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section id="home" className="bg-navy text-on-navy border-b border-navy-border">
+        <section id="home" className="bg-light-surface-container-low dark:bg-navy text-light-on-surface dark:text-on-navy border-b border-light-outline-variant dark:border-navy-border transition-colors duration-state-change">
           <div className="max-w-7xl mx-auto px-gutter-lg py-section lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
             <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
-              <div className="inline-flex items-center gap-gutter-sm self-start px-3 py-1 rounded-full bg-navy-elevated border border-navy-border">
-                <span className="w-2 h-2 rounded-full bg-cyan-bright" />
-                <span className="font-label text-label-md text-cyan-bright">Detect Before They Attack.</span>
+              <div className="inline-flex items-center gap-gutter-sm self-start px-3 py-1 rounded-full bg-light-secondary-container dark:bg-navy-elevated border border-light-outline-variant dark:border-navy-border">
+                <span className="w-2 h-2 rounded-full bg-cyan-accent dark:bg-cyan-bright" />
+                <span className="font-label text-label-md text-light-on-secondary-container dark:text-cyan-bright">Detect Before They Attack.</span>
               </div>
 
-              <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-on-navy text-balance">
+              <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-on-navy text-balance">
                 Your Digital Safety, Powered by Intelligence.
               </h1>
 
-              <p className="font-body text-body-lg text-on-navy-elevated max-w-prose text-pretty">
+              <p className="font-body text-body-lg text-light-on-surface-variant dark:text-on-navy-elevated max-w-prose text-pretty">
                 Detect phishing attacks, suspicious URLs, and fraudulent messages locally on-device before they compromise your security.
               </p>
 
@@ -77,7 +77,7 @@ export default function LandingPage({ theme, onToggleTheme }) {
 
                 <Link
                   to="/message-scanner"
-                  className="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded bg-navy-elevated text-on-navy border border-navy-border hover:border-cyan-bright transition-colors duration-state-change"
+                  className="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded bg-light-surface-container-lowest dark:bg-navy-elevated text-light-on-surface dark:text-on-navy border border-light-outline-variant dark:border-navy-border hover:border-electric-blue dark:hover:border-cyan-bright transition-colors duration-state-change"
                 >
                   <span className="material-symbols-outlined text-[18px]" aria-hidden="true">sms</span>
                   <span className="font-label text-label-lg">Scan a Message</span>
@@ -86,7 +86,7 @@ export default function LandingPage({ theme, onToggleTheme }) {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="rounded-lg overflow-hidden border border-navy-border bg-navy-elevated shadow-sm">
+              <div className="rounded-lg overflow-hidden border border-light-outline-variant dark:border-navy-border bg-navy-elevated shadow-sm">
                 {!imgFailed ? (
                   <img
                     src={HERO_IMG}
@@ -110,35 +110,35 @@ export default function LandingPage({ theme, onToggleTheme }) {
           </div>
 
           {/* Three Trust Indicators */}
-          <div className="border-t border-navy-border bg-navy-elevated">
+          <div className="border-t border-light-outline-variant dark:border-navy-border bg-light-surface-container-lowest dark:bg-navy-elevated">
             <div className="max-w-7xl mx-auto px-gutter-lg py-gutter-lg grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
               <div className="flex items-center gap-gutter-md">
-                <span className="w-10 h-10 rounded bg-navy border border-navy-border flex items-center justify-center text-cyan-bright shrink-0">
+                <span className="w-10 h-10 rounded bg-light-surface-container dark:bg-navy border border-light-outline-variant dark:border-navy-border flex items-center justify-center text-electric-blue dark:text-cyan-bright shrink-0">
                   <span className="material-symbols-outlined text-[20px]" aria-hidden="true">psychology</span>
                 </span>
                 <div>
-                  <p className="font-title text-title-md text-on-navy">AI-Powered Detection</p>
-                  <p className="font-body text-body-md text-on-navy-elevated">Real-time ML classification across URLs and messages</p>
+                  <p className="font-title text-title-md text-light-on-surface dark:text-on-navy">AI-Powered Detection</p>
+                  <p className="font-body text-body-md text-light-on-surface-variant dark:text-on-navy-elevated">Real-time ML classification across URLs and messages</p>
                 </div>
               </div>
 
               <div className="flex items-center gap-gutter-md">
-                <span className="w-10 h-10 rounded bg-navy border border-navy-border flex items-center justify-center text-cyan-bright shrink-0">
+                <span className="w-10 h-10 rounded bg-light-surface-container dark:bg-navy border border-light-outline-variant dark:border-navy-border flex items-center justify-center text-electric-blue dark:text-cyan-bright shrink-0">
                   <span className="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
                 </span>
                 <div>
-                  <p className="font-title text-title-md text-on-navy">Privacy-First Analysis</p>
-                  <p className="font-body text-body-md text-on-navy-elevated">Local PII redaction masks OTPs, phones &amp; UPI IDs</p>
+                  <p className="font-title text-title-md text-light-on-surface dark:text-on-navy">Privacy-First Analysis</p>
+                  <p className="font-body text-body-md text-light-on-surface-variant dark:text-on-navy-elevated">Local PII redaction masks OTPs, phones &amp; UPI IDs</p>
                 </div>
               </div>
 
               <div className="flex items-center gap-gutter-md">
-                <span className="w-10 h-10 rounded bg-navy border border-navy-border flex items-center justify-center text-cyan-bright shrink-0">
+                <span className="w-10 h-10 rounded bg-light-surface-container dark:bg-navy border border-light-outline-variant dark:border-navy-border flex items-center justify-center text-electric-blue dark:text-cyan-bright shrink-0">
                   <span className="material-symbols-outlined text-[20px]" aria-hidden="true">offline_bolt</span>
                 </span>
                 <div>
-                  <p className="font-title text-title-md text-on-navy">Offline Protection</p>
-                  <p className="font-body text-body-md text-on-navy-elevated">On-device Scikit-learn models work without internet</p>
+                  <p className="font-title text-title-md text-light-on-surface dark:text-on-navy">Offline Protection</p>
+                  <p className="font-body text-body-md text-light-on-surface-variant dark:text-on-navy-elevated">On-device Scikit-learn models work without internet</p>
                 </div>
               </div>
             </div>
