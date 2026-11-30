@@ -1,14 +1,9 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import ThemeToggle from '../components/ThemeToggle';
 import { GlowCard } from '@/components/ui/spotlight-card';
 
-const HERO_IMG =
-  'https://lh3.googleusercontent.com/aida/ALJJyrDj-qvaxXVD2-P6HDbuxCdnYI2xfs9RT8GolTgPgszxjpo2vD2o2BdxQ8Bz31G_De7o3Mze9pB5Dx4dvugTi0kBq6ZL49j1MHXIf0pYcCrQpKdZqmapBaWCznD4gmfOjdNRpf1yXzsALjXOwj7wbyLNauwlVx0pS-DRb75EyKw1-kBrXftdwg1-jYsGhd6h-X1ySwbw0Sfzltg9lBKY6YS-UWcaX3k1qa9BtxfFBwt3prktQn25wjpJEA';
-
 export default function LandingPage({ theme, onToggleTheme }) {
-  const [imgFailed, setImgFailed] = useState(false);
-
   return (
     <div className="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased min-h-screen flex flex-col transition-colors duration-state-change">
       {/* Top Navigation Bar */}
@@ -86,25 +81,25 @@ export default function LandingPage({ theme, onToggleTheme }) {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="rounded-lg overflow-hidden border border-light-outline-variant dark:border-navy-border bg-navy-elevated shadow-sm">
-                {!imgFailed ? (
-                  <img
-                    src={HERO_IMG}
-                    alt="Digital cybersecurity shield with subtle AI circuit patterns"
-                    onError={() => setImgFailed(true)}
-                    className="w-full aspect-[4/3] object-cover"
-                  />
-                ) : (
-                  <div className="w-full aspect-[4/3] bg-gradient-to-br from-navy via-navy-elevated to-[#0F244D] flex flex-col items-center justify-center p-8 text-center gap-4">
-                    <span className="w-20 h-20 rounded-2xl bg-electric-blue/20 border border-cyan-bright/40 flex items-center justify-center text-cyan-bright">
-                      <span className="material-symbols-outlined text-[44px]" aria-hidden="true">shield_lock</span>
-                    </span>
-                    <div>
-                      <p className="font-title text-title-lg text-on-navy">On-Device AI Defense</p>
-                      <p className="font-body text-body-md text-on-navy-elevated">Offline ML + Local PII Redaction Active</p>
-                    </div>
+              <div className="relative rounded-lg overflow-hidden border border-light-outline-variant dark:border-navy-border bg-navy shadow-sm aspect-[4/3] flex flex-col items-center justify-center p-8 text-center">
+                <img
+                  src="/hero-bg.avif"
+                  alt="Binary code rain cybersecurity background"
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/70 to-navy/60"
+                  aria-hidden="true"
+                />
+                <div className="relative z-10 flex flex-col items-center gap-4">
+                  <span className="w-20 h-20 rounded-2xl bg-electric-blue/30 backdrop-blur-sm border border-cyan-bright/50 flex items-center justify-center text-cyan-bright shadow-sm">
+                    <span className="material-symbols-outlined text-[44px]" aria-hidden="true">shield_lock</span>
+                  </span>
+                  <div>
+                    <p className="font-title text-title-lg text-on-navy">On-Device AI Defense</p>
+                    <p className="font-body text-body-md text-on-navy-elevated">Offline ML + Local PII Redaction Active</p>
                   </div>
-                )}
+                </div>
               </div>
             </div>
           </div>

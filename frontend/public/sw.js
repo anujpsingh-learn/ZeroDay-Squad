@@ -1,5 +1,5 @@
-const CACHE_NAME = 'cybershield-ondevice-v1';
-const SHELL_ASSETS = ['/', '/dashboard', '/url-scanner', '/message-scanner', '/manifest.webmanifest', '/shield-icon.svg'];
+const CACHE_NAME = 'cybershield-ondevice-v2';
+const SHELL_ASSETS = ['/', '/dashboard', '/url-scanner', '/message-scanner', '/manifest.webmanifest', '/shield-icon.svg', '/hero-bg.avif'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
