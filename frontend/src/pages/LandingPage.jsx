@@ -85,15 +85,15 @@ export default function LandingPage({ theme, onToggleTheme }) {
                 <img
                   src="/hero-bg.avif"
                   alt="Binary code rain cybersecurity background"
-                  className="absolute inset-0 w-full h-full object-cover"
+                  className="absolute inset-0 w-full h-full object-cover brightness-125 contrast-110"
                 />
                 <div
-                  className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/70 to-navy/60"
+                  className="absolute inset-0 bg-gradient-to-t from-navy/65 via-navy/20 to-transparent"
                   aria-hidden="true"
                 />
-                <div className="relative z-10 flex flex-col items-center gap-4">
-                  <span className="w-20 h-20 rounded-2xl bg-electric-blue/30 backdrop-blur-sm border border-cyan-bright/50 flex items-center justify-center text-cyan-bright shadow-sm">
-                    <span className="material-symbols-outlined text-[44px]" aria-hidden="true">shield_lock</span>
+                <div className="relative z-10 flex flex-col items-center gap-4 px-5 py-4 rounded-xl bg-navy/45 backdrop-blur-[2px] border border-cyan-bright/20">
+                  <span className="w-16 h-16 rounded-2xl bg-electric-blue/40 border border-cyan-bright/60 flex items-center justify-center text-cyan-bright shadow-sm">
+                    <span className="material-symbols-outlined text-[38px]" aria-hidden="true">shield_lock</span>
                   </span>
                   <div>
                     <p className="font-title text-title-lg text-on-navy">On-Device AI Defense</p>
