@@ -91,7 +91,7 @@ export default function LandingPage({ theme, onToggleTheme }) {
                   className="absolute inset-0 bg-gradient-to-t from-navy/65 via-navy/20 to-transparent"
                   aria-hidden="true"
                 />
-                <div className="relative z-10 flex flex-col items-center gap-4 px-5 py-4 rounded-xl bg-navy/45 backdrop-blur-[2px] border border-cyan-bright/20">
+                <div className="relative z-10 flex flex-col items-center gap-4">
                   <span className="w-16 h-16 rounded-2xl bg-electric-blue/40 border border-cyan-bright/60 flex items-center justify-center text-cyan-bright shadow-sm">
                     <span className="material-symbols-outlined text-[38px]" aria-hidden="true">shield_lock</span>
                   </span>
