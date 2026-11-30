@@ -88,7 +88,7 @@ export default function App() {
               theme={theme}
               onToggleTheme={toggleTheme}
             >
-              <ThreatIntelligence />
+              <ThreatIntelligence offlineMode={offlineMode} />
             </AppShell>
           }
         />
@@ -101,7 +101,7 @@ export default function App() {
               theme={theme}
               onToggleTheme={toggleTheme}
             >
-              <ScanHistory />
+              <ScanHistory offlineMode={offlineMode} />
             </AppShell>
           }
         />

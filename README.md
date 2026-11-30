@@ -37,11 +37,17 @@ Digital threats—phishing links, fraudulent SMS/WhatsApp messages, fake KYC/UPI
 ```
 
 ### Core Capabilities
-- **On-Device Offline Mode (Default):** Runs `RandomForestClassifier` (URLs) and `TfidfVectorizer + LogisticRegression` (SMS/WhatsApp/Emails) strictly locally with zero internet dependency.
+- **True In-Browser On-Device ML (Default — Zero Network Calls):** Trained Scikit-learn `RandomForestClassifier` (140 trees) and `TfidfVectorizer + LogisticRegression` weights are exported via `backend/ml/export_browser_models.py` into a 92 KB bundle (`frontend/src/engine/model_weights.js`) and executed directly inside the browser tab with **0 backend or internet requests**—even when hosted statically on Vercel.
+- **Offline-First PWA (`Service Worker` + `localStorage`):** `frontend/public/sw.js` and `manifest.webmanifest` cache the web app and ML model locally so CyberShield AI reloads and scans even in Airplane Mode.
+- **Chrome Extension (`extension/` — Manifest V3):** `CyberShield AI Guard` runs the exact same 92 KB on-device engine to scan the active browser tab URL or right-clicked text/links completely offline.
 - **On-Device PII Redaction Guard:** Masks phone numbers, emails, UPI IDs, PAN/Aadhaar patterns, Luhn-valid payment cards, OTP codes, and API tokens locally before any optional cloud synthesis.
 - **Explainable Threat Scoring (`0–100`):** Highlights exact trigger words and embedded URLs in messages, lists 6 forensic URL cards, and explains *why* content was flagged with concrete remediation steps.
-- **Optional Hybrid AI + Threat Intel Mode:** When enabled online, runs live TLS handshake inspection, RDAP domain-age lookup, HTTP redirect chain probing, optional VirusTotal v3 checks, and Gemini explanation synthesis over the PII-redacted summary.
-- **Security Command Centre & Audit Log:** Real-time SQLite-backed metrics, 7-day Threat Intelligence charts, and searchable/filterable Scan History with full diagnostic report modals.
+- **Optional Hybrid AI + Threat Intel Mode:** When connected to the FastAPI backend (`:8000`) and toggled to Hybrid mode, runs live TLS handshake inspection, RDAP domain-age lookup, HTTP redirect chain probing, optional VirusTotal v3 checks, and Gemini explanation synthesis over the PII-redacted summary.
+
+### Load the Chrome Extension (10-Second Demo Setup)
+1. Open `chrome://extensions` in Chrome or Edge and enable **Developer mode**.
+2. Click **Load unpacked** and select the `extension/` folder in this repository.
+3. Visit any page (or turn off Wi-Fi!) and click the **CyberShield AI Guard** toolbar icon, or right-click any link/text → **Scan with CyberShield AI (On-Device)**.
 
 ---
 

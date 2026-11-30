@@ -16,7 +16,7 @@ export default function DashboardOverview({ offlineMode }) {
 
   const loadOverview = async () => {
     try {
-      const data = await api.overview();
+      const data = await api.overview(offlineMode);
       setStats(data);
     } catch {
       // keep existing state on transient error
@@ -25,7 +25,7 @@ export default function DashboardOverview({ offlineMode }) {
 
   useEffect(() => {
     loadOverview();
-  }, []);
+  }, [offlineMode]);
 
   const handleQuickUrl = async (e) => {
     e.preventDefault();

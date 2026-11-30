@@ -3,7 +3,7 @@ import { api, formatShortTime } from '../api';
 import { RiskBadge } from '../components/RiskBadge';
 import { GlowCard } from '@/components/ui/spotlight-card';
 
-export default function ScanHistory() {
+export default function ScanHistory({ offlineMode = true }) {
   const [items, setItems] = useState([]);
   const [query, setQuery] = useState('');
   const [scanType, setScanType] = useState('ALL');
@@ -13,16 +13,16 @@ export default function ScanHistory() {
   useEffect(() => {
     const timer = setTimeout(() => {
       api
-        .history({ q: query, scanType, riskLevel })
+        .history({ q: query, scanType, riskLevel, offlineMode })
         .then((res) => setItems(res.items || []))
         .catch(() => {});
     }, 150);
     return () => clearTimeout(timer);
-  }, [query, scanType, riskLevel]);
+  }, [query, scanType, riskLevel, offlineMode]);
 
   const openReport = async (id) => {
     try {
-      const detail = await api.historyDetail(id);
+      const detail = await api.historyDetail(id, offlineMode);
       setSelectedReport(detail);
     } catch {
       // ignore

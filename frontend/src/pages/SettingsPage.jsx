@@ -13,7 +13,7 @@ export default function SettingsPage({ offlineMode, onToggleOffline, theme, onTo
   const handleReset = async () => {
     setResetMsg('Resetting...');
     try {
-      await api.resetHistory();
+      await api.resetHistory(offlineMode);
       setResetMsg('Scan history restored to initial demo telemetry.');
     } catch {
       setResetMsg('Failed to reset history.');

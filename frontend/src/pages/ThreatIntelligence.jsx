@@ -13,12 +13,12 @@ import { api, formatShortTime } from '../api';
 import { RiskBadge } from '../components/RiskBadge';
 import { GlowCard } from '@/components/ui/spotlight-card';
 
-export default function ThreatIntelligence() {
+export default function ThreatIntelligence({ offlineMode = true }) {
   const [intel, setIntel] = useState(null);
 
   useEffect(() => {
-    api.threatIntel().then(setIntel).catch(() => {});
-  }, []);
+    api.threatIntel(offlineMode).then(setIntel).catch(() => {});
+  }, [offlineMode]);
 
   const trend = intel?.trend || [
     { day: 'Mon', urls: 18, messages: 12 },

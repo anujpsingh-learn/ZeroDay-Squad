@@ -24,7 +24,7 @@ TRIGGER_RULES: list[tuple[re.Pattern[str], str, str, str]] = [
         "schedule",
     ),
     (
-        re.compile(r"\b(payroll|direct\s+deposit|kyc|upi|bank(?:ing)?|debit\s+card|credit\s+card|refund|invoice|settlement|tax\s+refund|cashback|reward\s+points|otp|pin|aadhaar|pan)\b", re.IGNORECASE),
+        re.compile(r"\b(payroll|direct\s+deposit|kyc|upi|bank(?:ing)?|debit\s+card|credit\s+card|tax\s+refund|overdue\s+invoice|unpaid\s+invoice|settlement|cashback|reward\s+points|otp|pin|aadhaar|pan)\b", re.IGNORECASE),
         "Financial / Credential Lure",
         "Targets sensitive banking, UPI, KYC, or payroll details.",
         "account_balance",

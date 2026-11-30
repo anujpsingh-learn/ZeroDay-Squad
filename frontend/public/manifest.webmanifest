@@ -1,0 +1,16 @@
+{
+  "name": "CyberShield AI — Detect Before They Attack",
+  "short_name": "CyberShield AI",
+  "description": "Privacy-preserving on-device cyber threat detection running locally offline inside your browser.",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#0B1326",
+  "theme_color": "#0B1326",
+  "icons": [
+    {
+      "src": "/shield-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

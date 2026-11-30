@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "CyberShield AI Guard — On-Device Phishing Detector",
+  "version": "4.2.0",
+  "description": "Detect Before They Attack. 100% on-device offline URL & phishing message detection inside Chrome.",
+  "permissions": ["activeTab", "contextMenus", "storage"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "CyberShield AI Guard"
+  }
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CyberShield AI Guard</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="shield-badge">CS</div>
+        <div>
+          <div class="brand-title">CyberShield AI Guard</div>
+          <div class="brand-sub">On-Device Offline Engine · 0 Network Calls</div>
+        </div>
+      </div>
+      <span class="offline-pill">OFFLINE ML</span>
+    </header>
+
+    <div class="tabs">
+      <button id="tab-url" class="tab active" type="button">Current Tab URL</button>
+      <button id="tab-msg" class="tab" type="button">Message Scanner</button>
+    </div>
+
+    <main id="panel-url" class="panel">
+      <div class="input-row">
+        <input id="url-input" type="text" placeholder="https://example.com" />
+        <button id="scan-url-btn" type="button">Scan</button>
+      </div>
+      <div id="url-result" class="card">
+        <div class="score-row">
+          <span id="url-score" class="score">--</span>
+          <span id="url-badge" class="badge">Scanning...</span>
+        </div>
+        <div id="url-domain" class="mono"></div>
+        <ul id="url-reasons" class="reasons"></ul>
+      </div>
+    </main>
+
+    <main id="panel-msg" class="panel hidden">
+      <textarea id="msg-input" rows="4" placeholder="Paste suspicious SMS, WhatsApp, or email text..."></textarea>
+      <button id="scan-msg-btn" class="full-btn" type="button">Analyze Message On-Device</button>
+      <div id="msg-result" class="card hidden">
+        <div class="score-row">
+          <span id="msg-score" class="score">--</span>
+          <span id="msg-badge" class="badge">--</span>
+        </div>
+        <div id="msg-class" class="mono"></div>
+      </div>
+    </main>
+
+    <footer class="footer">Detect Before They Attack. · ZeroDay Squad</footer>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
