@@ -3,16 +3,22 @@ import { Link, useLocation } from 'react-router-dom';
 import { api } from '../api';
 import { StatusPill } from '../components/RiskBadge';
 import { GlowCard } from '@/components/ui/spotlight-card';
+import { downloadReportJson, printReport } from '../utils/exportReport';
 
 const PRESET_URLS = [
-  { label: 'Phishing Demo', url: 'https://secure-login-verify.net/auth/session?redirect=billing' },
-  { label: 'Banking KYC Lure', url: 'https://hdfc-kyc-update-urgent.xyz/verify/pan' },
+  { label: 'Payroll Phish', url: 'https://secure-login-verify.net/auth/session?redirect=billing' },
+  { label: 'Subdomain Spoof', url: 'https://accounts.google.com.security-check-verify.info/signin' },
+  { label: 'Typosquatting (paypa1)', url: 'https://paypa1-account-resolution.club/signin?next=confirm' },
+  { label: 'Punycode (xn--)', url: 'https://xn--pypal-4ve.com/signin/verify' },
+  { label: 'Banking KYC (.xyz)', url: 'https://hdfc-kyc-update-urgent.xyz/verify/pan' },
   { label: 'Verified Safe', url: 'https://accounts.google.com/signin' },
 ];
 
 export default function UrlScanner({ offlineMode }) {
   const location = useLocation();
-  const initialUrl = new URLSearchParams(location.search).get('url') || 'https://secure-login-verify.net/auth/session?redirect=billing';
+  const initialUrl =
+    new URLSearchParams(location.search).get('url') ||
+    'https://secure-login-verify.net/auth/session?redirect=billing';
 
   const [urlInput, setUrlInput] = useState(location.state?.result?.target || initialUrl);
   const [report, setReport] = useState(location.state?.result || null);
@@ -46,11 +52,8 @@ export default function UrlScanner({ offlineMode }) {
   const circumference = 314.16;
   const dashOffset = Math.max(0, circumference - (score / 100) * circumference);
 
-  const ringColor =
-    score >= 60 ? '#BA1A1A' : score >= 25 ? '#B45309' : '#047857';
-
-  const cardGlow =
-    score >= 60 ? 'red' : score >= 25 ? 'orange' : 'green';
+  const ringColor = score >= 60 ? '#BA1A1A' : score >= 25 ? '#B45309' : '#047857';
+  const cardGlow = score >= 60 ? 'red' : score >= 25 ? 'orange' : 'green';
 
   const pillClass =
     score >= 60
@@ -60,6 +63,8 @@ export default function UrlScanner({ offlineMode }) {
       : 'bg-success-container dark:bg-dark-secondary-container text-on-success-container dark:text-dark-on-secondary-container';
 
   const cards = report?.technical_cards;
+  const anatomy = report?.url_anatomy;
+  const xai = report?.xai_breakdown;
 
   return (
     <>
@@ -69,18 +74,38 @@ export default function UrlScanner({ offlineMode }) {
             URL Threat Scanner
           </h1>
           <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            Inspect domain reputation, TLS certificates, redirect chains, and lexical phishing patterns.
+            Inspect domain anatomy, Random Forest tree votes, TLS status, and lexical phishing patterns.
           </p>
         </div>
         {report && (
-          <span className="inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container self-start sm:self-auto">
-            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-              {report.offline_mode ? 'offline_bolt' : 'cloud_sync'}
+          <div className="flex flex-wrap items-center gap-gutter-sm self-start sm:self-auto">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">
+              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                {report.offline_mode ? 'offline_bolt' : 'cloud_sync'}
+              </span>
+              <span className="font-label text-label-md">
+                {report.offline_mode
+                  ? `0 B sent to cloud · ${report.inference_ms} ms on-device`
+                  : `${report.engine_mode} · ${report.inference_ms} ms`}
+              </span>
             </span>
-            <span className="font-label text-label-md">
-              {report.engine_mode} · {report.inference_ms} ms
-            </span>
-          </span>
+            <button
+              type="button"
+              onClick={() => downloadReportJson(report, 'cybershield-url-report')}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high font-label text-label-md"
+            >
+              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+              <span>JSON</span>
+            </button>
+            <button
+              type="button"
+              onClick={printReport}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high font-label text-label-md print:hidden"
+            >
+              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">print</span>
+              <span>PDF</span>
+            </button>
+          </div>
         )}
       </header>
 
@@ -119,7 +144,9 @@ export default function UrlScanner({ offlineMode }) {
         </form>
 
         <div className="flex flex-wrap items-center gap-gutter-sm">
-          <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sample presets:</span>
+          <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Attack presets:
+          </span>
           {PRESET_URLS.map((p) => (
             <button
               key={p.label}
@@ -143,7 +170,7 @@ export default function UrlScanner({ offlineMode }) {
             <div className="flex-1">
               <p className="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
                 {offlineMode
-                  ? 'Running on-device lexical & RandomForest ML inspection...'
+                  ? 'Running in-browser 140-tree RandomForest inspection...'
                   : 'Running hybrid inspection (On-Device ML, RDAP, TLS, Redirects, Gemini Agent)...'}
               </p>
               <div className="w-full h-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-highest mt-1.5 overflow-hidden">
@@ -153,14 +180,12 @@ export default function UrlScanner({ offlineMode }) {
           </div>
         )}
 
-        {error && (
-          <p className="font-body text-body-md text-light-error dark:text-dark-error">{error}</p>
-        )}
+        {error && <p className="font-body text-body-md text-light-error dark:text-dark-error">{error}</p>}
       </GlowCard>
 
-      {/* Risk Score + Risk Level Spectrum */}
       {report && (
         <>
+          {/* Risk Score + Risk Level Spectrum */}
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
             <GlowCard customSize glowColor={cardGlow} className="lg:col-span-5 rounded-md p-gutter-lg shadow-sm flex items-center gap-gutter-lg">
               <div className="relative w-32 h-32 shrink-0 flex items-center justify-center">
@@ -227,6 +252,108 @@ export default function UrlScanner({ offlineMode }) {
               </div>
             </GlowCard>
           </section>
+
+          {/* Visual URL Anatomy + XAI Tree Vote Breakdown */}
+          {(anatomy || xai) && (
+            <section className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+              {anatomy && (
+                <GlowCard customSize glowColor="blue" className="lg:col-span-6 rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <h2 className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                      URL Anatomy Breakdown
+                    </h2>
+                    {anatomy.deceptive_subdomain && (
+                      <span className="px-2.5 py-0.5 rounded-full bg-warning-container dark:bg-dark-tertiary-container text-on-warning-container dark:text-dark-on-tertiary-container font-label text-label-sm">
+                        Deceptive Subdomain Detected
+                      </span>
+                    )}
+                  </div>
+                  <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    Separates misleading subdomains from the actual registered domain owner.
+                  </p>
+                  <div className="flex flex-wrap items-stretch gap-gutter-sm">
+                    <div className="px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+                      <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Scheme</span>
+                      <span className={`font-mono text-mono-md ${anatomy.scheme === 'https' ? 'text-success dark:text-dark-secondary' : 'text-warning dark:text-dark-tertiary'}`}>
+                        {anatomy.scheme}://
+                      </span>
+                    </div>
+                    {anatomy.subdomain && (
+                      <div
+                        className={`px-3 py-2 rounded border ${
+                          anatomy.deceptive_subdomain
+                            ? 'border-warning bg-warning-container/60 dark:bg-dark-tertiary-container/60'
+                            : 'border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface'
+                        }`}
+                      >
+                        <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">
+                          {anatomy.deceptive_subdomain ? 'Subdomain (Spoof Lure)' : 'Subdomain'}
+                        </span>
+                        <span className="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface break-all">
+                          {anatomy.subdomain}
+                        </span>
+                      </div>
+                    )}
+                    <div
+                      className={`px-3 py-2 rounded border ${
+                        score >= 60
+                          ? 'border-light-error bg-light-error-container/60 dark:bg-dark-error-container/60'
+                          : 'border-success bg-success-container/60 dark:bg-dark-secondary-container/60'
+                      }`}
+                    >
+                      <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">
+                        Actual Registered Domain
+                      </span>
+                      <span className="font-mono text-mono-md font-semibold text-light-on-surface dark:text-dark-on-surface break-all">
+                        {anatomy.registered_domain}{anatomy.tld ? `.${anatomy.tld}` : ''}
+                      </span>
+                    </div>
+                    {anatomy.path_query && (
+                      <div className="px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface max-w-full">
+                        <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Path &amp; Query</span>
+                        <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant break-all">
+                          {anatomy.path_query}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                </GlowCard>
+              )}
+
+              {xai && (
+                <GlowCard customSize glowColor={cardGlow} className="lg:col-span-6 rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <h2 className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                      Explainable AI (Random Forest Jury)
+                    </h2>
+                    <span className="font-mono text-mono-md text-electric-blue dark:text-dark-secondary tabular-nums">
+                      {xai.trees_voted_phish} / {xai.trees_total} trees voted Phishing
+                    </span>
+                  </div>
+                  <div className="flex flex-col gap-2.5">
+                    {(xai.signal_contributions || []).map((sig, i) => (
+                      <div key={i} className="flex flex-col gap-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface truncate">
+                            {sig.label}
+                          </span>
+                          <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                            {sig.kind === 'safe' ? 'Safe Signal' : `+${sig.impact}% impact`}
+                          </span>
+                        </div>
+                        <div className="w-full h-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-highest overflow-hidden">
+                          <div
+                            className={`h-full rounded-full ${sig.kind === 'safe' ? 'bg-success' : 'bg-light-error dark:bg-dark-error'}`}
+                            style={{ width: `${Math.min(100, Math.max(10, sig.impact))}%` }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </GlowCard>
+              )}
+            </section>
+          )}
 
           {/* 6 Technical Analysis Cards */}
           <section aria-label="Technical Analysis" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">

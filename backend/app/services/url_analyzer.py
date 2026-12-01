@@ -346,11 +346,53 @@ def analyze_url(raw_url: str, offline_mode: bool = True) -> dict[str, Any]:
 
     elapsed_ms = round((time.perf_counter() - start) * 1000, 1)
 
+    path_query = feats.path + (f"?{feats.query}" if feats.query else "")
+    deceptive_sub = bool(feats.subdomain and (feats.impersonated_brand or "." in feats.subdomain))
+    trees_total = len(getattr(model, "estimators_", [])) or 140
+    trees_voted_phish = int(round(proba * trees_total))
+
+    signal_contributions: list[dict[str, Any]] = []
+    if cache_hit:
+        signal_contributions.append({"label": f"Local Threat Cache ({cache_hit['category']})", "impact": 92, "kind": "risk"})
+    if feats.impersonated_brand and not is_trusted:
+        signal_contributions.append({"label": f"Brand Impersonation ('{feats.impersonated_brand}')", "impact": 88, "kind": "risk"})
+    if deceptive_sub and not is_trusted:
+        signal_contributions.append({"label": f"Deceptive Subdomain ({feats.subdomain})", "impact": 78, "kind": "risk"})
+    if feats.matched_keywords:
+        signal_contributions.append({"label": f"Suspicious Keywords ({', '.join(feats.matched_keywords[:3])})", "impact": min(90, 28 + len(feats.matched_keywords) * 16), "kind": "risk"})
+    if feats.feature_map["suspicious_tld"] == 1.0:
+        signal_contributions.append({"label": f"High-Abuse TLD (.{feats.tld})", "impact": 64, "kind": "risk"})
+    if feats.feature_map["has_punycode"] == 1.0:
+        signal_contributions.append({"label": "Punycode Homograph (xn--)", "impact": 85, "kind": "risk"})
+    if feats.feature_map["has_ip_host"] == 1.0:
+        signal_contributions.append({"label": "Raw IPv4 Hostname", "impact": 82, "kind": "risk"})
+    if feats.feature_map["has_redirect_param"] == 1.0:
+        signal_contributions.append({"label": "Open-Redirect Query Parameter", "impact": 54, "kind": "risk"})
+    if feats.feature_map["uses_https"] == 0.0:
+        signal_contributions.append({"label": "Unencrypted HTTP Transport", "impact": 42, "kind": "risk"})
+    if is_trusted:
+        signal_contributions.append({"label": f"Verified Trusted Domain ({registered_domain})", "impact": 94, "kind": "safe"})
+    elif not signal_contributions:
+        signal_contributions.append({"label": "Clean Lexical & Domain Structure", "impact": 84, "kind": "safe"})
+
     return {
         "scan_type": "URL Scan",
         "target": raw_url.strip(),
         "normalized_url": feats.normalized_url,
         "domain": registered_domain or feats.hostname,
+        "url_anatomy": {
+            "scheme": feats.scheme or "http",
+            "subdomain": feats.subdomain,
+            "registered_domain": feats.domain or feats.hostname,
+            "tld": feats.tld,
+            "path_query": path_query,
+            "deceptive_subdomain": deceptive_sub and not is_trusted,
+        },
+        "xai_breakdown": {
+            "trees_total": trees_total,
+            "trees_voted_phish": trees_voted_phish,
+            "signal_contributions": signal_contributions[:5],
+        },
         "risk_score": score,
         "risk_level": level,
         "verdict_title": verdict_title,

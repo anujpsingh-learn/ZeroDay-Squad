@@ -38,6 +38,8 @@ def test_offline_url_scanner_phish_and_safe():
         assert data["risk_score"] >= 80
         assert data["risk_level"] == "Critical"
         assert data["engine_mode"] == "On-Device Offline"
+        assert data["url_anatomy"]["registered_domain"] == "secure-login-verify"
+        assert data["xai_breakdown"]["trees_total"] == 140
         assert "id" in data
 
         safe = client.post(
@@ -82,3 +84,7 @@ def test_offline_message_scanner_and_history():
         hist = client.get("/api/history?risk_level=Critical")
         assert hist.status_code == 200
         assert len(hist.json()["items"]) >= 1
+
+        delete_res = client.delete(f"/api/history/{msg_data['id']}")
+        assert delete_res.status_code == 200
+        assert delete_res.json()["status"] == "deleted"

@@ -1,6 +1,7 @@
 import { analyzeMessageInBrowser } from './engine/messageEngine';
 import { analyzeUrlInBrowser } from './engine/urlEngine';
 import {
+  deleteScanLocal,
   getOverviewLocal,
   getScanLocal,
   getThreatIntelLocal,
@@ -151,6 +152,18 @@ export const api = {
       }
     }
     return { status: 'reset' };
+  },
+
+  deleteHistoryItem: async (id, offlineMode = true) => {
+    deleteScanLocal(id);
+    if (!offlineMode) {
+      try {
+        await request(`/api/history/${id}`, { method: 'DELETE' });
+      } catch {
+        // local delete already succeeded
+      }
+    }
+    return { status: 'deleted' };
   },
 };
 

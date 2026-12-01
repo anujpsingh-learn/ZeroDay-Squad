@@ -174,6 +174,13 @@ export function resetHistoryLocal() {
   return seeded;
 }
 
+export function deleteScanLocal(id) {
+  const items = readAll();
+  const next = items.filter((r) => Number(r.id) !== Number(id));
+  writeAll(next);
+  return next.length !== items.length;
+}
+
 export function getOverviewLocal() {
   const rows = readAll();
   const total = rows.length;

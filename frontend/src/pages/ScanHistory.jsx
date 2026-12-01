@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { api, formatShortTime } from '../api';
 import { RiskBadge } from '../components/RiskBadge';
 import { GlowCard } from '@/components/ui/spotlight-card';
+import { downloadReportJson, exportHistoryCsv } from '../utils/exportReport';
 
 export default function ScanHistory({ offlineMode = true }) {
   const [items, setItems] = useState([]);
@@ -10,20 +11,35 @@ export default function ScanHistory({ offlineMode = true }) {
   const [riskLevel, setRiskLevel] = useState('ALL');
   const [selectedReport, setSelectedReport] = useState(null);
 
+  const loadHistory = () => {
+    api
+      .history({ q: query, scanType, riskLevel, offlineMode })
+      .then((res) => setItems(res.items || []))
+      .catch(() => {});
+  };
+
   useEffect(() => {
-    const timer = setTimeout(() => {
-      api
-        .history({ q: query, scanType, riskLevel, offlineMode })
-        .then((res) => setItems(res.items || []))
-        .catch(() => {});
-    }, 150);
+    const timer = setTimeout(loadHistory, 150);
     return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [query, scanType, riskLevel, offlineMode]);
 
   const openReport = async (id) => {
     try {
       const detail = await api.historyDetail(id, offlineMode);
       setSelectedReport(detail);
+    } catch {
+      // ignore
+    }
+  };
+
+  const handleDelete = async (id) => {
+    try {
+      await api.deleteHistoryItem(id, offlineMode);
+      setItems((prev) => prev.filter((item) => Number(item.id) !== Number(id)));
+      if (selectedReport && Number(selectedReport.id) === Number(id)) {
+        setSelectedReport(null);
+      }
     } catch {
       // ignore
     }
@@ -37,13 +53,24 @@ export default function ScanHistory({ offlineMode = true }) {
 
   return (
     <>
-      <header>
-        <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
-          Scan History
-        </h1>
-        <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-          Audit log of all analyzed URLs, SMS messages, and emails with full diagnostic reports.
-        </p>
+      <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div>
+          <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+            Scan History
+          </h1>
+          <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Audit log of all analyzed URLs, SMS messages, and emails with full diagnostic reports.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => exportHistoryCsv(items)}
+          disabled={items.length === 0}
+          className="inline-flex items-center gap-gutter-sm px-4 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high font-label text-label-md self-start sm:self-auto disabled:opacity-50"
+        >
+          <span className="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+          <span>Export CSV ({items.length})</span>
+        </button>
       </header>
 
       {/* Search & Filter Bar */}
@@ -102,7 +129,7 @@ export default function ScanHistory({ offlineMode = true }) {
                 <th scope="col" className="px-gutter-lg py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">Risk Level</th>
                 <th scope="col" className="px-gutter-lg py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">Detection Date</th>
                 <th scope="col" className="px-gutter-lg py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">Status</th>
-                <th scope="col" className="px-gutter-lg py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md text-right">View Report</th>
+                <th scope="col" className="px-gutter-lg py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
@@ -123,13 +150,21 @@ export default function ScanHistory({ offlineMode = true }) {
                   <td className={`px-gutter-lg py-3.5 font-label text-label-md ${statusColor(row.status)}`}>
                     {row.status}
                   </td>
-                  <td className="px-gutter-lg py-3.5 text-right">
+                  <td className="px-gutter-lg py-3.5 text-right whitespace-nowrap">
                     <button
                       type="button"
                       onClick={() => openReport(row.id)}
-                      className="font-label text-label-md text-electric-blue dark:text-dark-secondary hover:underline"
+                      className="font-label text-label-md text-electric-blue dark:text-dark-secondary hover:underline mr-3"
                     >
                       View Report
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDelete(row.id)}
+                      aria-label={`Delete scan ${row.id}`}
+                      className="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-error dark:hover:text-dark-error"
+                    >
+                      Delete
                     </button>
                   </td>
                 </tr>
@@ -164,14 +199,24 @@ export default function ScanHistory({ offlineMode = true }) {
                   {selectedReport.category} ({selectedReport.risk_score}/100)
                 </h2>
               </div>
-              <button
-                type="button"
-                onClick={() => setSelectedReport(null)}
-                className="w-8 h-8 rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
-                aria-label="Close modal"
-              >
-                <span className="material-symbols-outlined text-[20px]">close</span>
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => downloadReportJson(selectedReport, `cybershield-scan-${selectedReport.id}`)}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high font-label text-label-sm"
+                >
+                  <span className="material-symbols-outlined text-[15px]">download</span>
+                  <span>JSON</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedReport(null)}
+                  className="w-8 h-8 rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  aria-label="Close modal"
+                >
+                  <span className="material-symbols-outlined text-[20px]">close</span>
+                </button>
+              </div>
             </div>
 
             <div className="p-3 rounded bg-light-surface-container-low dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant">

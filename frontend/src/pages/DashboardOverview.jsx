@@ -353,7 +353,33 @@ export default function DashboardOverview({ offlineMode }) {
           </div>
           <div className="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
             {(stats?.recent_scans || []).map((item) => (
-              <div key={item.id} className="py-3 flex items-center justify-between gap-gutter-md">
+              <button
+                key={item.id}
+                type="button"
+                onClick={async () => {
+                  try {
+                    const detail = await api.historyDetail(item.id, offlineMode);
+                    const route = item.scan_type === 'Message Scan' ? '/message-scanner' : '/url-scanner';
+                    const hasRichFields =
+                      detail?.report &&
+                      (item.scan_type === 'Message Scan'
+                        ? Boolean(detail.report.highlighted_segments)
+                        : Boolean(detail.report.technical_cards));
+                    if (hasRichFields) {
+                      navigate(route, { state: { result: detail.report } });
+                    } else {
+                      const res =
+                        item.scan_type === 'Message Scan'
+                          ? await api.scanMessage(item.target, offlineMode)
+                          : await api.scanUrl(item.target, offlineMode);
+                      navigate(route, { state: { result: res } });
+                    }
+                  } catch {
+                    navigate('/scan-history');
+                  }
+                }}
+                className="w-full py-3 flex items-center justify-between gap-gutter-md text-left hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high px-2 -mx-2 rounded transition-colors duration-state-change"
+              >
                 <div className="min-w-0">
                   <p className="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface truncate">{item.target}</p>
                   <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -361,7 +387,7 @@ export default function DashboardOverview({ offlineMode }) {
                   </p>
                 </div>
                 <RiskBadge level={item.risk_level} />
-              </div>
+              </button>
             ))}
           </div>
         </GlowCard>
@@ -375,7 +401,24 @@ export default function DashboardOverview({ offlineMode }) {
           </div>
           <div className="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
             {(stats?.recent_threats || []).map((item) => (
-              <div key={item.id} className="py-3 flex items-center justify-between gap-gutter-md">
+              <button
+                key={item.id}
+                type="button"
+                onClick={async () => {
+                  try {
+                    const res =
+                      item.scan_type === 'Message Scan'
+                        ? await api.scanMessage(item.target, offlineMode)
+                        : await api.scanUrl(item.target, offlineMode);
+                    navigate(item.scan_type === 'Message Scan' ? '/message-scanner' : '/url-scanner', {
+                      state: { result: res },
+                    });
+                  } catch {
+                    navigate('/scan-history');
+                  }
+                }}
+                className="w-full py-3 flex items-center justify-between gap-gutter-md text-left hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high px-2 -mx-2 rounded transition-colors duration-state-change"
+              >
                 <div className="min-w-0">
                   <p className="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface truncate">{item.target}</p>
                   <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -383,7 +426,7 @@ export default function DashboardOverview({ offlineMode }) {
                   </p>
                 </div>
                 <RiskBadge level={item.risk_level} />
-              </div>
+              </button>
             ))}
           </div>
         </GlowCard>

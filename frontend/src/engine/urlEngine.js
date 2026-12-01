@@ -164,6 +164,12 @@ function extractFeatures(rawUrl) {
     domain,
     tld,
     registeredDomain,
+    subdomain,
+    path,
+    query,
+    subdomain,
+    path,
+    query,
     matchedKeywords,
     impersonatedBrand,
     featureMap,
@@ -257,11 +263,42 @@ export function analyzeUrlInBrowser(rawUrl) {
 
   const elapsed = Number((performance.now() - t0).toFixed(1));
 
+  const pathQuery = `${feats.path || ''}${feats.query ? `?${feats.query}` : ''}`;
+  const deceptiveSub = Boolean(feats.subdomain && (feats.impersonatedBrand || feats.subdomain.includes('.')));
+  const treesTotal = URL_CFG.trees.length || 140;
+  const treesVotedPhish = Math.round(proba * treesTotal);
+
+  const signalContributions = [];
+  if (cacheHit) signalContributions.push({ label: `Local Threat Cache (${cacheHit.category})`, impact: 92, kind: 'risk' });
+  if (feats.impersonatedBrand && !isTrusted) signalContributions.push({ label: `Brand Impersonation ('${feats.impersonatedBrand}')`, impact: 88, kind: 'risk' });
+  if (deceptiveSub && !isTrusted) signalContributions.push({ label: `Deceptive Subdomain (${feats.subdomain})`, impact: 78, kind: 'risk' });
+  if (feats.matchedKeywords.length) signalContributions.push({ label: `Suspicious Keywords (${feats.matchedKeywords.slice(0, 3).join(', ')})`, impact: Math.min(90, 28 + feats.matchedKeywords.length * 16), kind: 'risk' });
+  if (feats.featureMap.suspicious_tld === 1) signalContributions.push({ label: `High-Abuse TLD (.${feats.tld})`, impact: 64, kind: 'risk' });
+  if (feats.featureMap.has_punycode === 1) signalContributions.push({ label: 'Punycode Homograph (xn--)', impact: 85, kind: 'risk' });
+  if (feats.featureMap.has_ip_host === 1) signalContributions.push({ label: 'Raw IPv4 Hostname', impact: 82, kind: 'risk' });
+  if (feats.featureMap.has_redirect_param === 1) signalContributions.push({ label: 'Open-Redirect Query Parameter', impact: 54, kind: 'risk' });
+  if (feats.featureMap.uses_https === 0) signalContributions.push({ label: 'Unencrypted HTTP Transport', impact: 42, kind: 'risk' });
+  if (isTrusted) signalContributions.push({ label: `Verified Trusted Domain (${feats.registeredDomain})`, impact: 94, kind: 'safe' });
+  else if (!signalContributions.length) signalContributions.push({ label: 'Clean Lexical & Domain Structure', impact: 84, kind: 'safe' });
+
   return {
     scan_type: 'URL Scan',
     target: rawUrl.trim(),
     normalized_url: feats.normalized,
     domain: feats.registeredDomain || feats.hostname,
+    url_anatomy: {
+      scheme: feats.scheme || 'http',
+      subdomain: feats.subdomain || '',
+      registered_domain: feats.domain || feats.hostname,
+      tld: feats.tld || '',
+      path_query: pathQuery,
+      deceptive_subdomain: deceptiveSub && !isTrusted,
+    },
+    xai_breakdown: {
+      trees_total: treesTotal,
+      trees_voted_phish: treesVotedPhish,
+      signal_contributions: signalContributions.slice(0, 5),
+    },
     risk_score: score,
     risk_level: level,
     verdict_title,

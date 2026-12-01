@@ -260,6 +260,13 @@ def reset_history() -> None:
     init_db()
 
 
+def delete_scan_by_id(scan_id: int) -> bool:
+    with _get_conn() as conn:
+        cur = conn.execute("DELETE FROM scans WHERE id = ?", (scan_id,))
+        conn.commit()
+        return cur.rowcount > 0
+
+
 def get_overview_stats() -> dict[str, Any]:
     with _get_conn() as conn:
         rows = [dict(r) for r in conn.execute("SELECT * FROM scans ORDER BY id DESC").fetchall()]
@@ -314,6 +321,7 @@ def get_overview_stats() -> dict[str, Any]:
     recent_threats = [
         {
             "id": r["id"],
+            "scan_type": r["scan_type"],
             "target": r["target"],
             "category": r["category"],
             "risk_score": r["risk_score"],

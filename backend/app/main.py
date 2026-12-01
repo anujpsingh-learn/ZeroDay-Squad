@@ -14,6 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from app.db import (
+    delete_scan_by_id,
     get_overview_stats,
     get_scan_by_id,
     get_threat_intel_summary,
@@ -131,3 +132,10 @@ def history_detail(scan_id: int) -> dict[str, Any]:
 def history_reset() -> dict[str, str]:
     reset_history()
     return {"status": "reset"}
+
+
+@app.delete("/api/history/{scan_id}")
+def history_delete(scan_id: int) -> dict[str, str]:
+    if not delete_scan_by_id(scan_id):
+        raise HTTPException(status_code=404, detail="Scan record not found")
+    return {"status": "deleted"}
